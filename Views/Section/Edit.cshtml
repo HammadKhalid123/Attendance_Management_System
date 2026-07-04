@@ -1,0 +1,64 @@
+@model AttendanceManagementSystem.Models.Section
+
+@{
+    ViewData["Title"] = "Edit Section";
+}
+
+<div class="max-w-2xl mx-auto space-y-6">
+    <!-- Page Header -->
+    <div class="flex items-center gap-4">
+        <a asp-action="Index" class="btn btn-secondary" aria-label="Back">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+        </a>
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">Edit Section</h1>
+            <p class="text-gray-600">Update section information</p>
+        </div>
+    </div>
+
+    <!-- Form Card -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="text-lg font-semibold text-gray-900">
+                <i class="fas fa-edit text-teal-600 mr-2" aria-hidden="true"></i>
+                Section Details
+            </h2>
+        </div>
+        <div class="card-body">
+            <form asp-action="Edit" method="post" class="space-y-6">
+                <div asp-validation-summary="ModelOnly" class="bg-red-50 text-red-700 p-4 rounded-lg text-sm"></div>
+                <input type="hidden" asp-for="SectionId" />
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-layer-group text-teal-600 mr-2"></i>Section Name <span class="text-red-500">*</span>
+                    </label>
+                    <input asp-for="SectionName" class="form-control" placeholder="e.g., Section A" required />
+                    <span asp-validation-for="SectionName" class="text-red-500 text-sm"></span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-users text-teal-600 mr-2"></i>Batch <span class="text-red-500">*</span>
+                    </label>
+                    <select asp-for="BatchId" class="form-control form-select" asp-items="ViewBag.BatchId" required>
+                        <option value="">Select a batch...</option>
+                    </select>
+                    <span asp-validation-for="BatchId" class="text-red-500 text-sm"></span>
+                </div>
+
+                <div class="flex gap-3 pt-4">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save mr-2"></i>Save Changes
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

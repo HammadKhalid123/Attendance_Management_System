@@ -1,0 +1,219 @@
+@model AttendanceManagementSystem.Models.UserCreateViewModel
+
+@{
+    ViewData["Title"] = "Create User";
+}
+
+<div class="max-w-2xl mx-auto space-y-6">
+    <!-- Page Header -->
+    <div class="flex items-center gap-4">
+        <a asp-action="Index" class="btn btn-secondary" aria-label="Back to users">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+        </a>
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">Create User</h1>
+            <p class="text-gray-600">Add a new user to the system</p>
+        </div>
+    </div>
+
+    <!-- Form Card -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="text-lg font-semibold text-gray-900">
+                <i class="fas fa-user-plus text-blue-600 mr-2" aria-hidden="true"></i>
+                User Information
+            </h2>
+        </div>
+        <div class="card-body">
+            <form asp-action="Create" method="post" class="space-y-6" novalidate>
+                <div asp-validation-summary="ModelOnly" class="bg-red-50 text-red-700 p-4 rounded-lg text-sm"></div>
+
+                <!-- Personal Information Section -->
+                <div class="border-b border-gray-200 pb-4">
+                    <h3 class="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-4">
+                        <i class="fas fa-id-card mr-2" aria-hidden="true"></i>
+                        Personal Information
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- First Name -->
+                        <div class="form-group">
+                            <label asp-for="FirstName" class="form-label">
+                                First Name <span class="text-red-500" aria-hidden="true">*</span>
+                            </label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none" aria-hidden="true">
+                                    <i class="fas fa-user text-gray-400"></i>
+                                </div>
+                                <input asp-for="FirstName" 
+                                       class="form-control pl-10" 
+                                       placeholder="Enter first name"
+                                       required />
+                            </div>
+                            <span asp-validation-for="FirstName" class="form-error"></span>
+                        </div>
+
+                        <!-- Last Name -->
+                        <div class="form-group">
+                            <label asp-for="LastName" class="form-label">
+                                Last Name <span class="text-red-500" aria-hidden="true">*</span>
+                            </label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none" aria-hidden="true">
+                                    <i class="fas fa-user text-gray-400"></i>
+                                </div>
+                                <input asp-for="LastName" 
+                                       class="form-control pl-10" 
+                                       placeholder="Enter last name"
+                                       required />
+                            </div>
+                            <span asp-validation-for="LastName" class="form-error"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Information Section -->
+                <div class="border-b border-gray-200 pb-4">
+                    <h3 class="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-4">
+                        <i class="fas fa-address-book mr-2" aria-hidden="true"></i>
+                        Contact Information
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Email -->
+                        <div class="form-group">
+                            <label asp-for="Email" class="form-label">
+                                Email Address <span class="text-red-500" aria-hidden="true">*</span>
+                            </label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none" aria-hidden="true">
+                                    <i class="fas fa-envelope text-gray-400"></i>
+                                </div>
+                                <input asp-for="Email" 
+                                       type="email"
+                                       class="form-control pl-10" 
+                                       placeholder="user@example.com"
+                                       required />
+                            </div>
+                            <span asp-validation-for="Email" class="form-error"></span>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="form-group">
+                            <label asp-for="Phone" class="form-label">
+                                Phone Number
+                            </label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none" aria-hidden="true">
+                                    <i class="fas fa-phone text-gray-400"></i>
+                                </div>
+                                <input asp-for="Phone" 
+                                       type="tel"
+                                       class="form-control pl-10" 
+                                       placeholder="+1 (555) 000-0000" />
+                            </div>
+                            <span asp-validation-for="Phone" class="form-error"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Account Settings Section -->
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-4">
+                        <i class="fas fa-cog mr-2" aria-hidden="true"></i>
+                        Account Settings
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Password -->
+                        <div class="form-group">
+                            <label asp-for="Password" class="form-label">
+                                Password <span class="text-red-500" aria-hidden="true">*</span>
+                            </label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none" aria-hidden="true">
+                                    <i class="fas fa-lock text-gray-400"></i>
+                                </div>
+                                <input asp-for="Password" 
+                                       type="password"
+                                       class="form-control pl-10 pr-12" 
+                                       placeholder="Enter password"
+                                       id="password-field"
+                                       required />
+                                <button type="button" 
+                                        class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600 focus:outline-none focus:text-gray-900 cursor-pointer z-10"
+                                        onclick="togglePassword()"
+                                        tabindex="-1"
+                                        aria-label="Toggle password visibility">
+                                    <i class="fas fa-eye" id="toggle-icon"></i>
+                                </button>
+                            </div>
+                            <span asp-validation-for="Password" class="form-error"></span>
+                        </div>
+
+                        <!-- Role -->
+                        <div class="form-group">
+                            <label asp-for="RoleId" class="form-label">
+                                Role <span class="text-red-500" aria-hidden="true">*</span>
+                            </label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none" aria-hidden="true">
+                                    <i class="fas fa-user-tag text-gray-400"></i>
+                                </div>
+                                <select asp-for="RoleId" 
+                                        class="form-control form-select pl-10" 
+                                        asp-items="ViewBag.RoleId"
+                                        required>
+                                    <option value="">Select a role...</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Must Change Password -->
+                    <div class="mt-4">
+                        <label class="inline-flex items-center cursor-pointer">
+                            <input asp-for="MustChangePassword" 
+                                   type="checkbox" 
+                                   class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500" />
+                            <span class="ml-3 text-sm text-gray-700">
+                                <span class="font-medium">Require password change</span>
+                                <span class="text-gray-500 block text-xs">User must change password on first login</span>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="flex flex-col sm:flex-row justify-end gap-3 pt-4 border-t border-gray-200">
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="fas fa-times" aria-hidden="true"></i>
+                        Cancel
+                    </a>
+                    <button type="submit" class="btn btn-primary w-full sm:w-auto">
+                        <i class="fas fa-save" aria-hidden="true"></i>
+                        Create User
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        function togglePassword() {
+            const passwordField = document.getElementById('password-field');
+            const toggleIcon = document.getElementById('toggle-icon');
+            
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordField.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        }
+    </script>
+}
+

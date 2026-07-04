@@ -1,0 +1,106 @@
+@model AttendanceManagementSystem.Models.Course
+
+@{
+    ViewData["Title"] = "Course Details";
+}
+
+<div class="max-w-2xl mx-auto space-y-6">
+    <!-- Page Header -->
+    <div class="flex items-center gap-4">
+        <a asp-action="Index" class="btn btn-secondary" aria-label="Back to courses">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+        </a>
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">Course Details</h1>
+            <p class="text-gray-600">View course information</p>
+        </div>
+    </div>
+
+    <!-- Details Card -->
+    <div class="card">
+        <div class="card-header flex items-center justify-between">
+            <h2 class="text-lg font-semibold text-gray-900">
+                <i class="fas fa-book text-purple-600 mr-2" aria-hidden="true"></i>
+                @Model.CourseName
+            </h2>
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-purple-100 text-purple-800">
+                @Model.CourseCode
+            </span>
+        </div>
+        <div class="card-body">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Course Code -->
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                        <i class="fas fa-hashtag text-gray-500"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Course Code</p>
+                        <p class="font-medium text-gray-900">@Model.CourseCode</p>
+                    </div>
+                </div>
+
+                <!-- Credit Hours -->
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                        <i class="fas fa-clock text-blue-600"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Credit Hours</p>
+                        <p class="font-medium text-gray-900">@Model.CreditHours hours</p>
+                    </div>
+                </div>
+
+                <!-- Created Date -->
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                        <i class="fas fa-calendar-alt text-green-600"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Created At</p>
+                        <p class="font-medium text-gray-900">@Model.CreatedAt.ToString("MMMM dd, yyyy")</p>
+                    </div>
+                </div>
+
+                <!-- Teachers -->
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                        <i class="fas fa-chalkboard-teacher text-green-600"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Assigned Teachers</p>
+                        <p class="font-medium text-gray-900">@(Model.TeacherCourses?.Count ?? 0) teachers</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Description -->
+            @if (!string.IsNullOrEmpty(Model.Description))
+            {
+                <div class="mt-6 pt-6 border-t border-gray-200">
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                            <i class="fas fa-align-left text-gray-500"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-sm text-gray-500 mb-2">Description</p>
+                            <p class="text-gray-700">@Model.Description</p>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <!-- Actions -->
+            <div class="flex justify-end gap-3 pt-6 mt-6 border-t border-gray-200">
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="fas fa-list" aria-hidden="true"></i>
+                    Back to List
+                </a>
+                <a asp-action="Edit" asp-route-id="@Model.CourseId" class="btn btn-primary">
+                    <i class="fas fa-edit" aria-hidden="true"></i>
+                    Edit Course
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,156 @@
+@{
+    ViewData["Title"] = "Verify OTP";
+    Layout = null;
+    Context.Response.Headers.Add("Cache-Control", "no-cache, no-store, must-revalidate");
+    Context.Response.Headers.Add("Pragma", "no-cache");
+    Context.Response.Headers.Add("Expires", "0");
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Verify your OTP for the Attendance Management System" />
+    <title>@ViewData["Title"] - Attendance Management System</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    
+    <!-- Dashboard Styles -->
+    <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+</head>
+<body class="auth-page-bg">
+    <div class="auth-container">
+        <!-- Decorative Background Elements -->
+        <div class="auth-bg-decoration" aria-hidden="true">
+            <div class="auth-bg-circle auth-bg-circle-1"></div>
+            <div class="auth-bg-circle auth-bg-circle-2"></div>
+            <div class="auth-bg-circle auth-bg-circle-3"></div>
+        </div>
+        
+        <div class="auth-card animate__animated animate__fadeIn">
+            <!-- Header -->
+            <div class="auth-header auth-header-teal">
+                <!-- Background Pattern -->
+                <div class="auth-header-pattern" aria-hidden="true">
+                    <div class="auth-header-blob auth-header-blob-1"></div>
+                    <div class="auth-header-blob auth-header-blob-2"></div>
+                </div>
+                
+                <div class="relative z-10">
+                    <div class="auth-logo animate__animated animate__bounceIn">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                    <h1 class="auth-title">Verify OTP</h1>
+                    <p class="auth-subtitle">Enter the 6-digit code sent to your email</p>
+                </div>
+            </div>
+            
+            <!-- Body -->
+            <div class="auth-body">
+                <!-- Error Messages -->
+                @if (ViewBag.Error != null)
+                {
+                    <div class="auth-alert auth-alert-danger animate__animated animate__shakeX" role="alert">
+                        <div class="auth-alert-icon">
+                            <i class="fas fa-exclamation-circle" aria-hidden="true"></i>
+                        </div>
+                        <div class="auth-alert-content">
+                            <p class="auth-alert-title">Verification Failed</p>
+                            <p class="auth-alert-message">@ViewBag.Error</p>
+                        </div>
+                        <button type="button" onclick="this.parentElement.remove()" class="auth-alert-close" aria-label="Dismiss">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                }
+
+                <!-- Info Messages -->
+                @if (TempData["InfoMessage"] != null)
+                {
+                    <div class="auth-alert auth-alert-info animate__animated animate__fadeIn" role="alert">
+                        <div class="auth-alert-icon">
+                            <i class="fas fa-info-circle" aria-hidden="true"></i>
+                        </div>
+                        <div class="auth-alert-content">
+                            <p class="auth-alert-message">@TempData["InfoMessage"]</p>
+                        </div>
+                    </div>
+                }
+
+                <!-- Success Messages -->
+                @if (TempData["SuccessMessage"] != null)
+                {
+                    <div class="auth-alert auth-alert-success animate__animated animate__fadeIn" role="alert">
+                        <div class="auth-alert-icon">
+                            <i class="fas fa-check-circle" aria-hidden="true"></i>
+                        </div>
+                        <div class="auth-alert-content">
+                            <p class="auth-alert-message">@TempData["SuccessMessage"]</p>
+                        </div>
+                    </div>
+                }
+
+                <form method="post" asp-action="VerifyOTP" class="auth-form" novalidate>
+                    @Html.AntiForgeryToken()
+                    
+                    <div class="form-group">
+                        <label for="otp" class="form-label text-center block required">OTP Code</label>
+                        <div class="otp-input-container">
+                            <input type="text" 
+                                   id="otp" 
+                                   name="otp" 
+                                   required 
+                                   maxlength="6" 
+                                   pattern="\d{6}"
+                                   inputmode="numeric"
+                                   class="otp-input"
+                                   placeholder="••••••"
+                                   autocomplete="one-time-code"
+                                   aria-describedby="otp-hint">
+                        </div>
+                        <p id="otp-hint" class="form-hint text-center">Enter the 6-digit code from your email</p>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg w-full auth-submit-btn">
+                        <i class="fas fa-check-circle" aria-hidden="true"></i>
+                        Verify Code
+                    </button>
+                </form>
+                
+                <!-- Resend Section -->
+                <div class="auth-resend-section">
+                    <p class="auth-resend-text">Didn't receive the code?</p>
+                    <a asp-action="ForgotPassword" class="auth-resend-link">
+                        <i class="fas fa-redo" aria-hidden="true"></i>
+                        Resend OTP
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Footer -->
+            <div class="auth-footer">
+                <a asp-action="Login" class="auth-back-link">
+                    <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                    Back to Login
+                </a>
+            </div>
+        </div>
+        
+        <!-- Security Badge -->
+        <div class="auth-security-badge animate__animated animate__fadeInUp animate__delay-1s">
+            <i class="fas fa-shield-alt" aria-hidden="true"></i>
+            <span>Your information is secure and encrypted</span>
+        </div>
+    </div>
+</body>
+</html>

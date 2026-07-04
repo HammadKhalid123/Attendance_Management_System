@@ -1,0 +1,294 @@
+@model AttendanceManagementSystem.Models.SessionAttendanceSummary
+
+@{
+    ViewData["Title"] = "Session Attendance Details";
+}
+
+<div class="space-y-6">
+    <!-- Page Header -->
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">
+                <i class="fas fa-eye text-teal-600 mr-2" aria-hidden="true"></i>
+                Session Attendance Details
+            </h1>
+            <p class="text-gray-600 mt-1">Per-student attendance for this session</p>
+        </div>
+        <div class="flex gap-2">
+            <button onclick="downloadPDF(@Model.LectureSessionId)" 
+               class="btn btn-success">
+                <i class="fas fa-file-pdf" aria-hidden="true"></i>
+                Export PDF
+            </button>
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                Back to List
+            </a>
+        </div>
+    </div>
+
+    <!-- Session Summary Card -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- Session Info -->
+        <div class="card p-6 lg:col-span-2">
+            <h2 class="text-lg font-bold text-gray-900 mb-4">
+                <i class="fas fa-calendar-alt text-teal-600 mr-2" aria-hidden="true"></i>
+                Session Information
+            </h2>
+            <div class="space-y-3">
+                <div class="flex justify-between items-center border-b pb-3">
+                    <span class="text-gray-600 font-medium">Session ID:</span>
+                    <span class="text-gray-900 font-semibold">#@Model.LectureSessionId</span>
+                </div>
+                <div class="flex justify-between items-center border-b pb-3">
+                    <span class="text-gray-600 font-medium">Course:</span>
+                    <span class="text-gray-900 font-semibold">@Model.CourseName</span>
+                </div>
+                <div class="flex justify-between items-center border-b pb-3">
+                    <span class="text-gray-600 font-medium">Section:</span>
+                    <span class="text-gray-900 font-semibold">@Model.SectionName</span>
+                </div>
+                <div class="flex justify-between items-center border-b pb-3">
+                    <span class="text-gray-600 font-medium">Date:</span>
+                    <span class="text-gray-900 font-semibold">@Model.LectureDate.ToString("dddd, MMMM dd, yyyy")</span>
+                </div>
+                <div class="flex justify-between items-center border-b pb-3">
+                    <span class="text-gray-600 font-medium">Time:</span>
+                    <span class="text-gray-900 font-semibold">
+                        @Model.ScheduledStart.ToString("hh:mm tt") - @Model.ScheduledEnd.ToString("hh:mm tt")
+                    </span>
+                </div>
+                <div class="flex justify-between items-center border-b pb-3">
+                    <span class="text-gray-600 font-medium">Instructor:</span>
+                    <span class="text-gray-900 font-semibold">@Model.TeacherName</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-gray-600 font-medium">Status:</span>
+                    <span>
+                        @if (Model.IsLocked)
+                        {
+                            <span class="inline-flex items-center px-3 py-1 rounded-full bg-yellow-100 text-yellow-800 font-semibold text-sm">
+                                <i class="fas fa-lock mr-1" aria-hidden="true"></i> Locked
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="inline-flex items-center px-3 py-1 rounded-full bg-green-100 text-green-800 font-semibold text-sm">
+                                <i class="fas fa-unlock mr-1" aria-hidden="true"></i> Open
+                            </span>
+                        }
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Attendance Summary Stats -->
+        <div class="space-y-4">
+            <div class="card p-4 hover:shadow-lg transition-shadow">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mr-3" aria-hidden="true">
+                        <i class="fas fa-users text-blue-600 text-lg"></i>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-bold text-gray-900">@Model.TotalStudents</p>
+                        <p class="text-xs text-gray-600 font-medium">Total Students</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card p-4 hover:shadow-lg transition-shadow">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center mr-3" aria-hidden="true">
+                        <i class="fas fa-check-circle text-emerald-600 text-lg"></i>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-bold text-gray-900">@Model.TotalPresent</p>
+                        <p class="text-xs text-gray-600 font-medium">Present</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card p-4 hover:shadow-lg transition-shadow">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center mr-3" aria-hidden="true">
+                        <i class="fas fa-times-circle text-red-600 text-lg"></i>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-bold text-gray-900">@Model.TotalAbsent</p>
+                        <p class="text-xs text-gray-600 font-medium">Absent</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card p-4 hover:shadow-lg transition-shadow">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-amber-100 rounded-lg flex items-center justify-center mr-3" aria-hidden="true">
+                        <i class="fas fa-calendar-times text-amber-600 text-lg"></i>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-bold text-gray-900">@Model.TotalLeave</p>
+                        <p class="text-xs text-gray-600 font-medium">Leave</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Attendance Details Table -->
+    <div class="widget">
+        <div class="widget-header">
+            <h2 class="widget-title">
+                <i class="fas fa-list text-teal-600 mr-2"></i>
+                Student Attendance Details
+            </h2>
+            <div class="flex items-center gap-2">
+                <div class="relative">
+                    <input type="text" 
+                           id="search-input"
+                           placeholder="Search students..." 
+                           class="form-control form-control-sm pl-9 w-64"
+                           aria-label="Search students">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none" aria-hidden="true">
+                        <i class="fas fa-search text-gray-400"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="widget-body p-0">
+            @if (!Model.AttendanceDetails.Any())
+            {
+                <div class="empty-state py-12">
+                    <div class="empty-state-icon" aria-hidden="true">
+                        <i class="fas fa-user-slash"></i>
+                    </div>
+                    <h3 class="empty-state-title">No Student Attendance</h3>
+                    <p class="empty-state-description">
+                        No attendance records found for this session.
+                    </p>
+                </div>
+            }
+            else
+            {
+                <div class="overflow-x-auto">
+                    <table class="data-table" id="attendance-table" role="grid">
+                        <thead>
+                            <tr>
+                                <th scope="col">Student Name</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Marked By</th>
+                                <th scope="col">Marked At</th>
+                                <th scope="col">Locked</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var detail in Model.AttendanceDetails)
+                            {
+                                <tr>
+                                    <td>
+                                        <span class="font-medium text-gray-900">@detail.StudentName</span>
+                                    </td>
+                                    <td>
+                                        @if (detail.Status == "Present")
+                                        {
+                                            <span class="inline-flex items-center px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-semibold text-sm">
+                                                <i class="fas fa-check-circle mr-1" aria-hidden="true"></i> Present
+                                            </span>
+                                        }
+                                        else if (detail.Status == "Absent")
+                                        {
+                                            <span class="inline-flex items-center px-3 py-1 rounded-full bg-red-100 text-red-800 font-semibold text-sm">
+                                                <i class="fas fa-times-circle mr-1" aria-hidden="true"></i> Absent
+                                            </span>
+                                        }
+                                        else if (detail.Status == "Leave")
+                                        {
+                                            <span class="inline-flex items-center px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-semibold text-sm">
+                                                <i class="fas fa-calendar-times mr-1" aria-hidden="true"></i> Leave
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="inline-flex items-center px-3 py-1 rounded-full bg-gray-100 text-gray-800 text-sm">
+                                                @detail.Status
+                                            </span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(detail.MarkedByTeacherName))
+                                        {
+                                            <div class="flex items-center">
+                                                <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center mr-2" aria-hidden="true">
+                                                    <i class="fas fa-user text-gray-500 text-xs"></i>
+                                                </div>
+                                                <span class="text-sm">@detail.MarkedByTeacherName</span>
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-gray-400">—</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (detail.MarkedAt.HasValue)
+                                        {
+                                            <div class="text-sm">
+                                                <div class="font-medium text-gray-900">@detail.MarkedAt.Value.ToString("MMM dd, yyyy")</div>
+                                                <div class="text-gray-500">@detail.MarkedAt.Value.ToString("hh:mm tt")</div>
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-gray-400">—</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (detail.IsLocked)
+                                        {
+                                            <span class="inline-flex items-center text-yellow-600 font-medium">
+                                                <i class="fas fa-lock mr-1" aria-hidden="true"></i> Locked
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="inline-flex items-center text-green-600 font-medium">
+                                                <i class="fas fa-unlock mr-1" aria-hidden="true"></i> Open
+                                            </span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // PDF Download function
+        function downloadPDF(sessionId) {
+            fetch(`/Attendance/ExportPDF/${sessionId}`)
+                .then(response => response.blob())
+                .then(blob => {
+                    const link = document.createElement('a');
+                    link.href = window.URL.createObjectURL(blob);
+                    link.download = `Attendance_Session_${sessionId}_${new Date().getTime()}.pdf`;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    window.URL.revokeObjectURL(link.href);
+                })
+                .catch(error => console.error('Download failed:', error));
+        }
+
+        // Simple search functionality
+        document.getElementById('search-input')?.addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const rows = document.querySelectorAll('#attendance-table tbody tr');
+            
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(searchTerm) ? '' : 'none';
+            });
+        });
+    </script>
+}

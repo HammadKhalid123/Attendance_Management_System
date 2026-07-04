@@ -1,0 +1,23 @@
+@model List<AttendanceManagementSystem.Models.SectionViewModel>
+
+@if (Model != null && Model.Any())
+{
+    <div class="space-y-2">
+        @foreach (var item in Model)
+        {
+            <label class="flex items-center p-3 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                <input class="w-5 h-5 text-purple-600 border-gray-300 rounded focus:ring-purple-500" 
+                       type="checkbox" 
+                       name="SectionIds" 
+                       value="@item.SectionId" 
+                       id="section-@item.SectionId" 
+                       @(item.IsSelected ? "checked" : "") />
+                <span class="ml-3 text-gray-700 font-medium">@item.SectionName</span>
+            </label>
+        }
+    </div>
+}
+else
+{
+    <p class="text-gray-500 text-sm">No sections available for this batch.</p>
+}

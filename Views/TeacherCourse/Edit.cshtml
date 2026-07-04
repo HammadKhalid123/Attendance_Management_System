@@ -1,0 +1,127 @@
+@model AttendanceManagementSystem.Models.TeacherCourseViewModel
+
+@{
+    ViewData["Title"] = "Edit Teacher Course Assignment";
+}
+
+<div class="max-w-3xl mx-auto space-y-6">
+    <!-- Page Header -->
+    <div class="flex items-center gap-4">
+        <a asp-action="Index" class="btn btn-secondary" aria-label="Back to teacher courses">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+        </a>
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">Edit Teacher Course Assignment</h1>
+            <p class="text-gray-600">Update course and section assignments for teacher</p>
+        </div>
+    </div>
+
+    <!-- Form Card -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="text-lg font-semibold text-gray-900">
+                <i class="fas fa-chalkboard-teacher text-purple-600 mr-2" aria-hidden="true"></i>
+                Assignment Details
+            </h2>
+        </div>
+        <div class="card-body">
+            <form asp-action="Edit" method="post" class="space-y-6">
+                <div asp-validation-summary="ModelOnly" class="bg-red-50 text-red-700 p-4 rounded-lg text-sm"></div>
+                <input type="hidden" asp-for="TeacherId" />
+                <input type="hidden" asp-for="CourseId" />
+                
+                <!-- Teacher and Course Info (Read-only) -->
+                <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 space-y-3">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Teacher -->
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                                <i class="fas fa-user-tie text-blue-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500 font-medium">Teacher</p>
+                                <p class="text-gray-900 font-semibold">@Model.Teachers.FirstOrDefault(t => t.UserId == Model.TeacherId)?.FirstName @Model.Teachers.FirstOrDefault(t => t.UserId == Model.TeacherId)?.LastName</p>
+                            </div>
+                        </div>
+
+                        <!-- Course -->
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                                <i class="fas fa-book text-green-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500 font-medium">Course</p>
+                                <p class="text-gray-900 font-semibold">@Model.Courses.FirstOrDefault(c => c.CourseId == Model.CourseId)?.CourseName</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Batch Selection -->
+                <div class="form-group">
+                    <label asp-for="BatchId" class="form-label">
+                        <i class="fas fa-layer-group text-gray-400 mr-1" aria-hidden="true"></i>
+                        Batch <span class="text-red-500" aria-hidden="true">*</span>
+                    </label>
+                    <select asp-for="BatchId" id="batchId" class="form-control form-select" asp-items="@(new SelectList(Model.Batches, "BatchId", "BatchName"))">
+                        <option value="">-- Select Batch --</option>
+                    </select>
+                    <span asp-validation-for="BatchId" class="form-error"></span>
+                </div>
+
+                <!-- Sections Selection -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-th-large text-gray-400 mr-1" aria-hidden="true"></i>
+                        Sections <span class="text-red-500" aria-hidden="true">*</span>
+                    </label>
+                    <div id="sections-container" class="border border-gray-200 rounded-lg p-4 bg-gray-50 min-h-[100px]">
+                        <p class="text-gray-500 text-sm">Please select a batch to view available sections</p>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex justify-end gap-3 pt-4 border-t border-gray-200">
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="fas fa-times mr-2" aria-hidden="true"></i>Cancel
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save mr-2" aria-hidden="true"></i>Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        $(document).ready(function () {
+            function loadSections() {
+                var batchId = $('#batchId').val();
+                var teacherId = @Model.TeacherId;
+                var courseId = @Model.CourseId;
+
+                if (batchId) {
+                    $('#sections-container').html('<div class="flex items-center justify-center py-4"><i class="fas fa-spinner fa-spin text-gray-400 mr-2"></i><span class="text-gray-500">Loading sections...</span></div>');
+                    
+                    $.get('@Url.Action("GetSectionsForBatch")', { batchId: batchId, teacherId: teacherId, courseId: courseId }, function (data) {
+                        $('#sections-container').html(data);
+                    }).fail(function() {
+                        $('#sections-container').html('<div class="text-red-600 text-sm"><i class="fas fa-exclamation-circle mr-2"></i>Error loading sections. Please try again.</div>');
+                    });
+                } else {
+                    $('#sections-container').html('<p class="text-gray-500 text-sm">Please select a batch to view available sections</p>');
+                }
+            }
+
+            $('#batchId').on('change', loadSections);
+
+            // Initial load
+            if ($('#batchId').val()) {
+                loadSections();
+            }
+        });
+    </script>
+}

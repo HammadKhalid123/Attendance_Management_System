@@ -1,0 +1,172 @@
+@model AttendanceManagementSystem.Models.StudentCourse
+
+<div class="max-w-3xl mx-auto p-6 bg-white shadow rounded-md">
+    <h2 class="text-2xl font-bold mb-4">Edit Student-Course Assignment</h2>
+
+    <form asp-action="Edit" id="studentCourseForm" class="space-y-4" method="post">
+        <input type="hidden" asp-for="StudentCourseId" />
+        <div asp-validation-summary="All" class="text-red-600 bg-red-50 p-3 rounded"></div>
+
+        <!-- Batch (for filtering only - not saved) -->
+        <div>
+            <label for="BatchIdFilter" class="block font-medium text-gray-700">Batch <span class="text-red-500">*</span></label>
+            <select id="BatchIdFilter" name="BatchIdFilter"
+                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-200">
+                <option value="">--Select Batch--</option>
+                @if (ViewBag.BatchId != null)
+                {
+                    foreach (var item in ViewBag.BatchId as SelectList)
+                    {
+                        <option value="@item.Value">@item.Text</option>
+                    }
+                }
+            </select>
+        </div>
+
+        <!-- Section -->
+        <div>
+            <label asp-for="SectionId" class="block font-medium text-gray-700">Section <span class="text-red-500">*</span></label>
+            <select asp-for="SectionId" id="SectionId" required
+                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-200">
+                <option value="">--Select Section--</option>
+            </select>
+            <span asp-validation-for="SectionId" class="text-red-600 text-sm"></span>
+        </div>
+
+        <!-- Student -->
+        <div>
+            <label asp-for="StudentId" class="block font-medium text-gray-700">Student <span class="text-red-500">*</span></label>
+            <select asp-for="StudentId" id="StudentId" required
+                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-200">
+                <option value="">--Select Student--</option>
+            </select>
+            <span asp-validation-for="StudentId" class="text-red-600 text-sm"></span>
+        </div>
+
+        <!-- Course -->
+        <div>
+            <label asp-for="CourseId" class="block font-medium text-gray-700">Course <span class="text-red-500">*</span></label>
+            <select asp-for="CourseId" asp-items="ViewBag.CourseId" required
+                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-200">
+                <option value="">--Select Course--</option>
+            </select>
+            <span asp-validation-for="CourseId" class="text-red-600 text-sm"></span>
+        </div>
+
+        <!-- Status -->
+        <div>
+            <label asp-for="Status" class="block font-medium text-gray-700">Status <span class="text-red-500">*</span></label>
+            <input asp-for="Status" required
+                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-200" />
+            <span asp-validation-for="Status" class="text-red-600 text-sm"></span>
+        </div>
+
+        <!-- EnrolledAt -->
+        <div>
+            <label asp-for="EnrolledAt" class="block font-medium text-gray-700">Enrolled At <span class="text-red-500">*</span></label>
+            <input asp-for="EnrolledAt" type="datetime-local" required
+                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-200" />
+            <span asp-validation-for="EnrolledAt" class="text-red-600 text-sm"></span>
+        </div>
+
+        <div class="flex justify-end space-x-2">
+            <a asp-action="Index" class="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400">Back</a>
+            <button type="submit" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700">Save</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        $(function () {
+            var initialBatchId = '@Model.Section?.BatchId';
+            var initialSectionId = '@Model.SectionId';
+            var initialStudentId = '@Model.StudentId';
+
+            function loadSections(batchId, selectedSectionId) {
+                console.log("Loading sections for batch:", batchId);
+                if (!batchId) {
+                    $('#SectionId').html('<option value="">--Select Section--</option>');
+                    $('#StudentId').html('<option value="">--Select Student--</option>');
+                    return;
+                }
+                $.getJSON('/Section/GetByBatch?batchId=' + batchId, function (sections) {
+                    console.log("Sections returned:", sections);
+                    var options = '<option value="">--Select Section--</option>';
+                    $.each(sections, function (i, sec) {
+                        var selected = sec.sectionId == selectedSectionId ? 'selected' : '';
+                        options += '<option value="' + sec.sectionId + '" ' + selected + '>' + sec.sectionName + '</option>';
+                    });
+                    $('#SectionId').html(options);
+
+                    // If we have a selected section, load its students
+                    if (selectedSectionId) {
+                        loadStudents(selectedSectionId, initialStudentId);
+                    }
+                }).fail(function(xhr, status, error) {
+                    console.error("Error loading sections:", status, error);
+                    alert("Error loading sections. Please try again.");
+                });
+            }
+
+            function loadStudents(sectionId, selectedStudentId) {
+                console.log("Loading students for section:", sectionId);
+                if (!sectionId) {
+                    $('#StudentId').html('<option value="">--Select Student--</option>');
+                    return;
+                }
+                $.getJSON('/User/GetStudentsBySection?sectionId=' + sectionId, function (students) {
+                    console.log("Students returned:", students);
+                    var options = '<option value="">--Select Student--</option>';
+                    $.each(students, function (i, st) {
+                        var selected = st.userId == selectedStudentId ? 'selected' : '';
+                        options += '<option value="' + st.userId + '" ' + selected + '>' + st.firstName + ' ' + st.lastName + '</option>';
+                    });
+                    $('#StudentId').html(options);
+                }).fail(function(xhr, status, error) {
+                    console.error("Error loading students:", status, error);
+                    alert("Error loading students. Please try again.");
+                });
+            }
+
+            // Event handlers
+            $('#BatchIdFilter').change(function () {
+                var batchId = $(this).val();
+                console.log("Batch changed to:", batchId);
+                loadSections(batchId);
+            });
+
+            $('#SectionId').change(function () {
+                var sectionId = $(this).val();
+                console.log("Section changed to:", sectionId);
+                loadStudents(sectionId);
+            });
+
+            // Form submission validation
+            $('#studentCourseForm').submit(function(e) {
+                console.log("=== FORM SUBMISSION ===");
+                console.log("StudentId:", $('#StudentId').val());
+                console.log("CourseId:", $('#CourseId').val());
+                console.log("SectionId:", $('#SectionId').val());
+                console.log("Status:", $('#Status').val());
+                console.log("EnrolledAt:", $('#EnrolledAt').val());
+                
+                if (!$('#SectionId').val() || !$('#StudentId').val() || !$('#CourseId').val()) {
+                    alert("Please fill all required fields!");
+                    e.preventDefault();
+                    return false;
+                }
+            });
+
+            // Load initial data when page loads
+            console.log("Initial values - BatchId:", initialBatchId, "SectionId:", initialSectionId, "StudentId:", initialStudentId);
+            if (initialBatchId) {
+                // Set the batch dropdown to the initial value
+                $('#BatchIdFilter').val(initialBatchId);
+                // Load sections for this batch
+                loadSections(initialBatchId, initialSectionId);
+            }
+        });
+    </script>
+}

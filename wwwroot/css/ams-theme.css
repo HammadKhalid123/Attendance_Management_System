@@ -1,0 +1,108 @@
+/* Modern, accessible theme for Attendance Management System */
+:root {
+  --bg: #0f172a; /* slate-900 for header */
+  --surface: #ffffff;
+  --surface-muted: #f8fafc; /* slate-50 */
+  --text: #0b1220; /* near slate-950 */
+  --text-muted: #475569; /* slate-600 */
+  --accent-50: #eef2ff;
+  --accent-100: #e0e7ff;
+  --accent-200: #c7d2fe;
+  --accent-300: #a5b4fc;
+  --accent-400: #818cf8;
+  --accent-500: #6366f1; /* indigo-500 */
+  --accent-600: #4f46e5; /* indigo-600 */
+  --accent-700: #4338ca; /* indigo-700 */
+  --accent-800: #3730a3;
+  --danger-500: #ef4444;
+  --success-500: #22c55e;
+  --warning-500: #f59e0b;
+  --ring: rgba(99,102,241,0.35);
+  --shadow: 0 8px 24px rgba(2, 6, 23, 0.2);
+}
+
+/* Dark theme */
+:root[data-theme="dark"] {
+  --surface: #0b1220;
+  --surface-muted: #0f172a;
+  --text: #e5e7eb;
+  --text-muted: #94a3b8;
+  --shadow: 0 8px 24px rgba(0,0,0,0.45);
+}
+
+/* App header improvements */
+.app-header {
+  background: linear-gradient(180deg, var(--bg) 0%, #111827 100%);
+  color: #e5e7eb;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.nav-link {
+  color: #c7d2fe;
+  font-weight: 600;
+}
+
+.nav-link.active,
+.nav-link:hover {
+  background: rgba(255,255,255,0.08);
+  color: #ffffff;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid transparent;
+  background: var(--accent-600);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: var(--shadow);
+  transition: transform .12s ease, box-shadow .2s ease, background .2s ease;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(79,70,229,.35); background: var(--accent-700); }
+.btn:focus { outline: none; box-shadow: 0 0 0 4px var(--ring); }
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid rgba(2,6,23,0.08);
+  border-radius: 1rem;
+  box-shadow: var(--shadow);
+}
+
+/* Stat cards (simplify gradients to solid accents for consistency) */
+.stat-card {
+  position: relative;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid rgba(2,6,23,0.08);
+}
+.stat-card-icon {
+  width: 3rem; height: 3rem; border-radius: 0.75rem;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--accent-100); color: var(--accent-700);
+  box-shadow: 0 10px 24px rgba(99,102,241,0.25);
+}
+.stat-card-value { font-size: 1.875rem; font-weight: 700; margin-top: 0.75rem; }
+.stat-card-label { font-size: .875rem; color: var(--text-muted); }
+
+/* Toasts for fetch errors/info */
+.ams-toast { background: var(--surface); border-left: 4px solid var(--accent-600); border-radius: .75rem; box-shadow: var(--shadow); }
+.ams-toast-inner { display:flex; align-items:center; gap:.75rem; padding:.75rem 1rem; color: var(--text); }
+.ams-toast-close { margin-left:auto; background:none; border:0; font-size:1rem; cursor:pointer; color: var(--text-muted); }
+.ams-toast-close:hover { color: var(--text); }
+
+/* Main content surface */
+main#main-content > .container { background: var(--surface-muted); border-radius: 1rem; }
+
+/* Accessibility helpers */
+:focus-visible { outline: 4px solid var(--ring); outline-offset: 2px; }
+
+/* Utility override to ensure readable text on gradients in existing Tailwind markup */
+.bg-gradient-to-r, .bg-gradient-to-br { color: #ffffff; }

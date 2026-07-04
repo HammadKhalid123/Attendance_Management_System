@@ -1,0 +1,312 @@
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+@{
+    var userName = HttpContextAccessor.HttpContext?.Session.GetString("UserName") ?? "Teacher";
+    var userNameStr = userName?.ToString() ?? "";
+    var userInitials = !string.IsNullOrEmpty(userNameStr)
+        ? string.Concat(userNameStr.Split(' ').Take(2).Select(x => x.Length > 0 ? x[0].ToString() : "")).ToUpper()
+        : "TR";
+    ViewData["Title"] ??= "Teacher Dashboard";
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Smart Attendance Management System - Teacher Portal" />
+    <title>@ViewData["Title"] - Teacher Portal</title>
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <!-- Styles - Same as Admin -->
+    <link rel="stylesheet" href="~/css/styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin-sidebar.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin-dark-mode.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <!-- Prevent flash of wrong theme - Apply theme before page renders -->
+    <script>
+        (function() {
+            var savedTheme = localStorage.getItem('portalTheme');
+            if (savedTheme === 'dark') {
+                document.documentElement.classList.add('dark-mode-preload');
+            }
+        })();
+    </script>
+    <style>
+        /* Prevent white flash during page load in dark mode */
+        html.dark-mode-preload,
+        html.dark-mode-preload body {
+            background-color: #0f172a !important;
+        }
+        html.dark-mode-preload .dashboard-container {
+            visibility: visible;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container dark-sidebar-theme">
+        <!-- Teacher Sidebar Navigation -->
+        <aside class="dashboard-sidebar" role="navigation" aria-label="Teacher navigation">
+            <!-- Brand Header -->
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <div class="sidebar-brand">
+                    <h1>Smart Attendance</h1>
+                    <span>Teacher Portal</span>
+                </div>
+            </div>
+
+            <!-- User Profile - Image Avatar like Admin -->
+            <div class="sidebar-user">
+                <div class="user-avatar-img">
+                    <img src="https://ui-avatars.com/api/?name=@Uri.EscapeDataString(userNameStr)&background=8b5cf6&color=fff&size=80&font-size=0.4&bold=true" alt="@userName" />
+                    <span class="user-status-dot"></span>
+                </div>
+                <div class="user-info">
+                    <div class="name">@userName</div>
+                    <div class="role">
+                        <span class="role-badge teacher">Teacher</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Menu -->
+            <nav class="sidebar-nav">
+                <!-- Main -->
+                <div class="nav-section">
+                    <div class="nav-section-title">Main</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a asp-controller="Teacher" asp-action="Index" 
+                               class="nav-link @(currentAction == "Index" && currentController == "Teacher" ? "active" : "")">
+                                <i class="fas fa-th-large"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-controller="Teacher" asp-action="MyClasses" 
+                               class="nav-link @(currentAction == "MyClasses" ? "active" : "")">
+                                <i class="fas fa-graduation-cap"></i>
+                                <span>My Classes</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-controller="Teacher" asp-action="AllLectures" 
+                               class="nav-link @(currentAction == "AllLectures" ? "active" : "")">
+                                <i class="fas fa-calendar-check"></i>
+                                <span>All Lectures</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Account -->
+                <div class="nav-section">
+                    <div class="nav-section-title">Account</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a asp-controller="Teacher" asp-action="Profile" 
+                               class="nav-link @(currentAction == "Profile" ? "active" : "")">
+                                <i class="fas fa-user"></i>
+                                <span>My Profile</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-controller="Account" asp-action="ChangePassword" class="nav-link">
+                                <i class="fas fa-key"></i>
+                                <span>Change Password</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-controller="Account" asp-action="Logout" class="nav-link">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <span>Sign Out</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Sidebar Footer -->
+            <div class="sidebar-footer">
+                <div class="text-center text-white-50 small">
+                    <i class="fas fa-calendar me-1"></i> @DateTime.Now.ToString("dddd, MMM dd")
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <header class="dashboard-topbar">
+                <div class="topbar-left">
+                    <button class="sidebar-toggle" aria-label="Toggle sidebar" onclick="document.querySelector('.dashboard-sidebar').classList.toggle('collapsed')">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h2 class="page-title">@ViewData["Title"]</h2>
+                </div>
+                <div class="topbar-right">
+                    <div class="topbar-date">
+                        <i class="fas fa-calendar"></i>
+                        <span>@DateTime.Now.ToString("dddd, MMMM dd, yyyy")</span>
+                    </div>
+                    <!-- Theme Toggle Button -->
+                    <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Toggle dark mode">
+                        <i class="fas fa-moon" id="themeIcon"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="dashboard-content" style="padding: 1.5rem;">
+                @if (TempData["SuccessMessage"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        <i class="fas fa-check-circle me-2"></i>@TempData["SuccessMessage"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+                @if (TempData["ErrorMessage"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <i class="fas fa-exclamation-circle me-2"></i>@TempData["ErrorMessage"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+                @RenderBody()
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/teacher.js" asp-append-version="true"></script>
+
+    <!-- Sidebar Toggle Script for Mobile -->
+    <script>
+        (function() {
+            function ensureOverlay() {
+                const sidebar = document.querySelector('.dashboard-sidebar');
+                if (!sidebar) return null;
+                let overlay = document.querySelector('.sidebar-overlay');
+                if (!overlay) {
+                    overlay = document.createElement('div');
+                    overlay.className = 'sidebar-overlay';
+                    sidebar.parentNode.insertBefore(overlay, sidebar.nextSibling);
+                }
+                return overlay;
+            }
+            
+            function closeSidebar() {
+                const sidebar = document.querySelector('.dashboard-sidebar');
+                const overlay = document.querySelector('.sidebar-overlay');
+                if (sidebar) sidebar.classList.remove('open', 'show');
+                if (overlay) overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+            
+            function openSidebar() {
+                const sidebar = document.querySelector('.dashboard-sidebar');
+                const overlay = ensureOverlay();
+                if (sidebar) sidebar.classList.add('open', 'show');
+                if (overlay) overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+            
+            function toggleSidebar() {
+                const sidebar = document.querySelector('.dashboard-sidebar');
+                if (sidebar && (sidebar.classList.contains('open') || sidebar.classList.contains('show'))) {
+                    closeSidebar();
+                } else {
+                    openSidebar();
+                }
+            }
+            
+            function init() {
+                const sidebar = document.querySelector('.dashboard-sidebar');
+                const toggleBtn = document.querySelector('.sidebar-toggle');
+                if (!sidebar) return;
+                
+                const overlay = ensureOverlay();
+                
+                if (toggleBtn) {
+                    const newBtn = toggleBtn.cloneNode(true);
+                    toggleBtn.parentNode.replaceChild(newBtn, toggleBtn);
+                    newBtn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        toggleSidebar();
+                    });
+                }
+                
+                sidebar.querySelectorAll('.nav-link').forEach(link => {
+                    link.addEventListener('click', function() {
+                        if (window.innerWidth <= 1024) closeSidebar();
+                    });
+                });
+                
+                if (overlay) overlay.addEventListener('click', closeSidebar);
+                document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeSidebar(); });
+                window.addEventListener('resize', function() { if (window.innerWidth > 1024) closeSidebar(); });
+            }
+            
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+        })();
+    </script>
+
+    <!-- Theme Toggle Script -->
+    <script>
+        // Apply theme immediately to prevent flash
+        (function() {
+            var savedTheme = localStorage.getItem('portalTheme');
+            var container = document.querySelector('.dashboard-container');
+            var icon = document.getElementById('themeIcon');
+            
+            if (savedTheme === 'dark' && container) {
+                container.classList.add('dark-mode');
+                if (icon) {
+                    icon.classList.remove('fa-moon');
+                    icon.classList.add('fa-sun');
+                }
+            }
+            // Remove preload class
+            document.documentElement.classList.remove('dark-mode-preload');
+        })();
+
+        function toggleTheme() {
+            const container = document.querySelector('.dashboard-container');
+            const icon = document.getElementById('themeIcon');
+            
+            container.classList.toggle('dark-mode');
+            
+            if (container.classList.contains('dark-mode')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+                localStorage.setItem('portalTheme', 'dark');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+                localStorage.setItem('portalTheme', 'light');
+            }
+        }
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

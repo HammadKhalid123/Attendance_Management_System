@@ -1,0 +1,138 @@
+@model AttendanceManagementSystem.Models.Batch
+
+@{
+    ViewData["Title"] = "Batch Details";
+    var today = DateOnly.FromDateTime(DateTime.Now);
+    var isRunning = Model?.StartDate <= today && (Model?.EndDate == null || Model?.EndDate >= today);
+}
+
+<div class="max-w-2xl mx-auto space-y-6">
+    <!-- Page Header -->
+    <div class="flex items-center gap-4">
+        <a asp-action="Index" class="btn btn-secondary" aria-label="Back to batches">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+        </a>
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">Batch Details</h1>
+            <p class="text-gray-600">View batch information</p>
+        </div>
+    </div>
+
+    <!-- Details Card -->
+    <div class="card">
+        <div class="card-header flex items-center justify-between">
+            <h2 class="text-lg font-semibold text-gray-900">
+                <i class="fas fa-layer-group text-teal-600 mr-2" aria-hidden="true"></i>
+                @Model?.BatchName
+            </h2>
+            @if (Model?.IsActive == true)
+            {
+                <span class="status-badge status-present">Active</span>
+            }
+            else
+            {
+                <span class="status-badge status-absent">Inactive</span>
+            }
+        </div>
+        <div class="card-body">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Batch Name -->
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 bg-teal-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                        <i class="fas fa-users text-teal-600"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Batch Name</p>
+                        <p class="font-medium text-gray-900">@Model?.BatchName</p>
+                    </div>
+                </div>
+
+                <!-- Status -->
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                        <i class="fas fa-toggle-on text-emerald-600"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Status</p>
+                        <p class="font-medium text-gray-900">
+                            @if (Model?.IsActive == true)
+                            {
+                                <span class="text-emerald-600"><i class="fas fa-check-circle mr-1"></i>Active</span>
+                            }
+                            else
+                            {
+                                <span class="text-red-600"><i class="fas fa-times-circle mr-1"></i>Inactive</span>
+                            }
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Start Date -->
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                        <i class="fas fa-calendar-alt text-blue-600"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Start Date</p>
+                        <p class="font-medium text-gray-900">@Model?.StartDate.ToString("MMM dd, yyyy")</p>
+                    </div>
+                </div>
+
+                <!-- End Date -->
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                        <i class="fas fa-calendar-check text-orange-600"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">End Date</p>
+                        <p class="font-medium text-gray-900">@(Model?.EndDate?.ToString("MMM dd, yyyy") ?? "Not Set")</p>
+                    </div>
+                </div>
+
+                <!-- Running Status -->
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 bg-cyan-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                        <i class="fas fa-clock text-cyan-600"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Running Status</p>
+                        <p class="font-medium text-gray-900">
+                            @if (isRunning)
+                            {
+                                <span class="text-cyan-600"><i class="fas fa-circle text-[8px] mr-1 animate-pulse"></i>Currently Running</span>
+                            }
+                            else
+                            {
+                                <span class="text-gray-500">Not Running</span>
+                            }
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Created Date -->
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                        <i class="fas fa-clock text-purple-600"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Created At</p>
+                        <p class="font-medium text-gray-900">@Model?.CreatedAt.ToString("MMM dd, yyyy hh:mm tt")</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="flex gap-3">
+        <a asp-action="Edit" asp-route-id="@Model?.BatchId" class="btn btn-primary">
+            <i class="fas fa-edit mr-2" aria-hidden="true"></i>Edit Batch
+        </a>
+        <a asp-action="Delete" asp-route-id="@Model?.BatchId" class="btn btn-danger">
+            <i class="fas fa-trash mr-2" aria-hidden="true"></i>Delete
+        </a>
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="fas fa-list mr-2" aria-hidden="true"></i>Back to List
+        </a>
+    </div>
+</div>

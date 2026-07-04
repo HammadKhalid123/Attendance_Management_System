@@ -1,0 +1,468 @@
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+@{
+    var userName = HttpContextAccessor.HttpContext?.Session.GetString("UserName") ?? "Administrator";
+    var userNameStr = userName?.ToString() ?? "";
+    var userInitials = !string.IsNullOrEmpty(userNameStr)
+        ? string.Concat(userNameStr.Split(' ').Take(2).Select(x => x.Length > 0 ? x[0].ToString() : "")).ToUpper()
+        : "AD";
+    ViewData["Title"] ??= "Admin";
+    
+    // Get TempData messages
+    var successMessage = TempData["SuccessMessage"]?.ToString();
+    var errorMessage = TempData["ErrorMessage"]?.ToString();
+    var warningMessage = TempData["WarningMessage"]?.ToString();
+    var infoMessage = TempData["InfoMessage"]?.ToString();
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Smart Attendance Management System - Admin Panel" />
+    <title>@ViewData["Title"] - Smart Attendance</title>
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="~/css/styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin-sidebar.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin-dark-mode.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <!-- Prevent flash of wrong theme - Apply theme before page renders -->
+    <script>
+        (function() {
+            var savedTheme = localStorage.getItem('adminSidebarTheme');
+            if (savedTheme === 'dark') {
+                document.documentElement.classList.add('dark-mode-preload');
+            }
+        })();
+    </script>
+    <style>
+        /* Prevent white flash during page load in dark mode */
+        html.dark-mode-preload,
+        html.dark-mode-preload body {
+            background-color: #0f172a !important;
+        }
+        html.dark-mode-preload .dashboard-container {
+            visibility: visible;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container dark-sidebar-theme">
+        <!-- Sidebar Navigation -->
+        <aside class="dashboard-sidebar" role="navigation" aria-label="Admin navigation">
+            <!-- Brand Header -->
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="sidebar-brand">
+                    <h1>Smart Attendance</h1>
+                    <span>Admin Panel</span>
+                </div>
+            </div>
+
+            <!-- User Profile -->
+            <div class="sidebar-user">
+                <div class="user-avatar-img">
+                    <img src="https://ui-avatars.com/api/?name=@Uri.EscapeDataString(userNameStr)&background=8b5cf6&color=fff&size=80&font-size=0.4&bold=true" alt="@userName" />
+                    <span class="user-status-dot"></span>
+                </div>
+                <div class="user-info">
+                    <div class="name">@userName</div>
+                    <div class="role">
+                        <span class="role-badge admin">Master Admin</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Menu -->
+            <nav class="sidebar-nav">
+                <!-- Main -->
+                <div class="nav-section">
+                    <div class="nav-section-title">Analytics</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a asp-controller="Admin" asp-action="Index" class="nav-link">
+                                <i class="fas fa-home"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- User Management -->
+                <div class="nav-section">
+                    <div class="nav-section-title">Application</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a asp-controller="User" asp-action="Index" class="nav-link">
+                                <i class="fas fa-users"></i>
+                                <span>Users</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Academic Structure -->
+                <div class="nav-section">
+                    <div class="nav-section-title">Academic Structure</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a asp-controller="Batches" asp-action="Index" class="nav-link">
+                                <i class="fas fa-layer-group"></i>
+                                <span>Batches</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-controller="Section" asp-action="Index" class="nav-link">
+                                <i class="fas fa-th"></i>
+                                <span>Sections</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-controller="StudentSection" asp-action="Index" class="nav-link">
+                                <i class="fas fa-users-rectangle"></i>
+                                <span>Student Sections</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Courses -->
+                <div class="nav-section">
+                    <div class="nav-section-title">Courses</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a asp-controller="Course" asp-action="Index" class="nav-link">
+                                <i class="fas fa-book"></i>
+                                <span>Courses</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-controller="TeacherCourse" asp-action="Index" class="nav-link">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                                <span>Teacher Courses</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-controller="StudentCourse" asp-action="Index" class="nav-link">
+                                <i class="fas fa-user-graduate"></i>
+                                <span>Student Courses</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Scheduling & Attendance -->
+                <div class="nav-section">
+                    <div class="nav-section-title">Scheduling</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a asp-controller="Timetable" asp-action="Index" class="nav-link">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>Timetable</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-controller="Session" asp-action="Index" class="nav-link">
+                                <i class="fas fa-clock"></i>
+                                <span>Lecture Sessions</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-controller="Attendance" asp-action="Index" class="nav-link">
+                                <i class="fas fa-clipboard-list"></i>
+                                <span>Attendance</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Others -->
+                <div class="nav-section">
+                    <div class="nav-section-title">Others</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a asp-controller="Admin" asp-action="UnlockRequests" class="nav-link">
+                                <i class="fas fa-bell"></i>
+                                <span>Notifications</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-controller="Account" asp-action="ChangePassword" class="nav-link">
+                                <i class="fas fa-cog"></i>
+                                <span>Settings</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Account -->
+                <div class="nav-section">
+                    <div class="nav-section-title">Account</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a asp-controller="Account" asp-action="Logout" class="nav-link logout-link">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <span>Logout</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Toast Container -->
+        <div id="toast-container" class="fixed top-20 right-4 z-50 space-y-2" aria-live="polite" aria-atomic="true"></div>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <header class="dashboard-topbar">
+                <div class="topbar-left">
+                    <button class="sidebar-toggle" aria-label="Toggle sidebar">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h2 class="page-title">@ViewData["Title"]</h2>
+                </div>
+                <div class="topbar-right">
+                    <div class="topbar-date">
+                        <i class="fas fa-calendar"></i>
+                        <span>@DateTime.Now.ToString("dddd, MMM dd, yyyy")</span>
+                    </div>
+                    <!-- Theme Toggle Button -->
+                    <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleSidebarTheme()" aria-label="Toggle dark mode">
+                        <i class="fas fa-moon" id="themeIcon"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="dashboard-content">
+                @RenderBody()
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <!-- Sidebar Toggle Script for Mobile -->
+    <script>
+        (function() {
+            // Ensure overlay exists
+            function ensureOverlay() {
+                const sidebar = document.querySelector('.dashboard-sidebar');
+                if (!sidebar) return null;
+                
+                let overlay = document.querySelector('.sidebar-overlay');
+                if (!overlay) {
+                    overlay = document.createElement('div');
+                    overlay.className = 'sidebar-overlay';
+                    sidebar.parentNode.insertBefore(overlay, sidebar.nextSibling);
+                }
+                return overlay;
+            }
+            
+            // Close sidebar function
+            function closeSidebar() {
+                const sidebar = document.querySelector('.dashboard-sidebar');
+                const overlay = document.querySelector('.sidebar-overlay');
+                if (sidebar) {
+                    sidebar.classList.remove('open', 'show');
+                }
+                if (overlay) {
+                    overlay.classList.remove('active');
+                }
+                document.body.style.overflow = '';
+            }
+            
+            // Open sidebar function
+            function openSidebar() {
+                const sidebar = document.querySelector('.dashboard-sidebar');
+                const overlay = ensureOverlay();
+                if (sidebar) {
+                    sidebar.classList.add('open', 'show');
+                }
+                if (overlay) {
+                    overlay.classList.add('active');
+                }
+                document.body.style.overflow = 'hidden';
+            }
+            
+            // Toggle function
+            function toggleSidebar() {
+                const sidebar = document.querySelector('.dashboard-sidebar');
+                if (sidebar && (sidebar.classList.contains('open') || sidebar.classList.contains('show'))) {
+                    closeSidebar();
+                } else {
+                    openSidebar();
+                }
+            }
+            
+            // Initialize on DOM ready
+            function init() {
+                const sidebar = document.querySelector('.dashboard-sidebar');
+                const toggleBtn = document.querySelector('.sidebar-toggle');
+                
+                if (!sidebar) return;
+                
+                // Create overlay
+                const overlay = ensureOverlay();
+                
+                // Bind toggle button - remove old listeners first
+                if (toggleBtn) {
+                    const newBtn = toggleBtn.cloneNode(true);
+                    toggleBtn.parentNode.replaceChild(newBtn, toggleBtn);
+                    newBtn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        toggleSidebar();
+                    });
+                }
+                
+                // Close sidebar when clicking nav links (mobile only)
+                sidebar.querySelectorAll('.nav-link').forEach(link => {
+                    link.addEventListener('click', function() {
+                        if (window.innerWidth <= 1024) {
+                            closeSidebar();
+                        }
+                    });
+                });
+                
+                // Close on overlay click
+                if (overlay) {
+                    overlay.addEventListener('click', closeSidebar);
+                }
+                
+                // Close on escape key
+                document.addEventListener('keydown', function(e) {
+                    if (e.key === 'Escape') {
+                        closeSidebar();
+                    }
+                });
+                
+                // Handle resize
+                window.addEventListener('resize', function() {
+                    if (window.innerWidth > 1024) {
+                        closeSidebar();
+                    }
+                });
+            }
+            
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+        })();
+    </script>
+
+    <!-- Theme Toggle Script -->
+    <script>
+        // Apply theme immediately to prevent flash
+        (function() {
+            var savedTheme = localStorage.getItem('adminSidebarTheme');
+            var container = document.querySelector('.dashboard-container');
+            var icon = document.getElementById('themeIcon');
+            
+            if (savedTheme === 'dark' && container) {
+                container.classList.add('dark-mode');
+                if (icon) {
+                    icon.classList.remove('fa-moon');
+                    icon.classList.add('fa-sun');
+                }
+            }
+            // Remove preload class
+            document.documentElement.classList.remove('dark-mode-preload');
+        })();
+
+        function toggleSidebarTheme() {
+            const container = document.querySelector('.dashboard-container');
+            const icon = document.getElementById('themeIcon');
+            
+            container.classList.toggle('dark-mode');
+            
+            if (container.classList.contains('dark-mode')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+                localStorage.setItem('adminSidebarTheme', 'dark');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+                localStorage.setItem('adminSidebarTheme', 'light');
+            }
+        }
+
+        // Toast notification function
+        function showToast(message, type = 'info', duration = 5000) {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            
+            const toast = document.createElement('div');
+            
+            const colors = {
+                success: 'bg-green-500',
+                error: 'bg-red-500',
+                warning: 'bg-yellow-500',
+                info: 'bg-blue-500'
+            };
+            
+            const icons = {
+                success: 'fa-check-circle',
+                error: 'fa-times-circle',
+                warning: 'fa-exclamation-triangle',
+                info: 'fa-info-circle'
+            };
+
+            toast.className = `${colors[type]} text-white px-4 py-3 rounded-lg shadow-lg flex items-center space-x-3 transform translate-x-full transition-transform duration-300`;
+            toast.innerHTML = `
+                <i class="fas ${icons[type]}"></i>
+                <span class="flex-grow">${message}</span>
+                <button onclick="this.parentElement.remove()" class="hover:opacity-75 focus:outline-none" aria-label="Close">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+
+            container.appendChild(toast);
+            
+            // Trigger animation
+            setTimeout(() => toast.classList.remove('translate-x-full'), 10);
+            
+            // Auto remove
+            if (duration > 0) {
+                setTimeout(() => {
+                    toast.classList.add('translate-x-full');
+                    setTimeout(() => toast.remove(), 300);
+                }, duration);
+            }
+        }
+
+        // Show TempData messages as toasts on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const successMessage = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(successMessage));
+            const errorMessage = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(errorMessage));
+            const warningMessage = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(warningMessage));
+            const infoMessage = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(infoMessage));
+
+            if (successMessage) showToast(successMessage, 'success');
+            if (errorMessage) showToast(errorMessage, 'error');
+            if (warningMessage) showToast(warningMessage, 'warning');
+            if (infoMessage) showToast(infoMessage, 'info');
+        });
+    </script>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

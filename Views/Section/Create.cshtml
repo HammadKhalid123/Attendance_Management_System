@@ -1,0 +1,62 @@
+@model AttendanceManagementSystem.Models.Section
+
+@{
+    ViewData["Title"] = "Create Section";
+}
+
+<div class="max-w-xl mx-auto space-y-6">
+    <!-- Page Header -->
+    <div class="flex items-center gap-4">
+        <a asp-action="Index" class="btn btn-secondary" aria-label="Back to sections">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+        </a>
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">Create Section</h1>
+            <p class="text-gray-600">Add a new section to a batch</p>
+        </div>
+    </div>
+
+    <!-- Form Card -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="text-lg font-semibold text-gray-900">
+                <i class="fas fa-th-large text-teal-600 mr-2" aria-hidden="true"></i>
+                Section Information
+            </h2>
+        </div>
+        <div class="card-body">
+            <form asp-action="Create" method="post" class="space-y-6">
+                <div asp-validation-summary="ModelOnly" class="bg-red-50 text-red-700 p-4 rounded-lg text-sm"></div>
+
+                <div class="form-group">
+                    <label asp-for="SectionName" class="form-label">
+                        Section Name <span class="text-red-500">*</span>
+                    </label>
+                    <input asp-for="SectionName" class="form-control" placeholder="e.g., Section A, Section B" required />
+                    <span asp-validation-for="SectionName" class="form-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        Batch <span class="text-red-500">*</span>
+                    </label>
+                    <select asp-for="BatchId" class="form-control form-select" asp-items="ViewBag.BatchId" required>
+                        <option value="">Select a batch...</option>
+                    </select>
+                    <span asp-validation-for="BatchId" class="form-error"></span>
+                </div>
+
+                <div class="flex gap-3 pt-4">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-plus mr-2"></i>Create Section
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

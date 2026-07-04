@@ -1,0 +1,121 @@
+@model AttendanceManagementSystem.Models.Batch
+
+@{
+    ViewData["Title"] = "Delete Batch";
+}
+
+<div class="max-w-2xl mx-auto space-y-6">
+    <!-- Page Header -->
+    <div class="flex items-center gap-4">
+        <a asp-action="Index" class="btn btn-secondary" aria-label="Back to batches">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+        </a>
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">Delete Batch</h1>
+            <p class="text-gray-600">Confirm batch deletion</p>
+        </div>
+    </div>
+
+    <!-- Warning Alert -->
+    <div class="bg-red-50 border border-red-200 rounded-xl p-4">
+        <div class="flex items-start gap-3">
+            <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                <i class="fas fa-exclamation-triangle text-red-600"></i>
+            </div>
+            <div>
+                <h3 class="font-semibold text-red-800">Are you sure you want to delete this batch?</h3>
+                <p class="text-sm text-red-700 mt-1">This action cannot be undone. All related sections and enrollments may also be affected.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Details Card -->
+    <div class="card border-red-200">
+        <div class="card-header bg-red-50">
+            <h2 class="text-lg font-semibold text-red-800">
+                <i class="fas fa-layer-group text-red-600 mr-2" aria-hidden="true"></i>
+                Batch to Delete
+            </h2>
+        </div>
+        <div class="card-body">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Batch Name -->
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                        <i class="fas fa-users text-gray-500"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Batch Name</p>
+                        <p class="font-medium text-gray-900">@Model?.BatchName</p>
+                    </div>
+                </div>
+
+                <!-- Status -->
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                        <i class="fas fa-toggle-on text-gray-500"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Status</p>
+                        <p class="font-medium text-gray-900">
+                            @if (Model?.IsActive == true)
+                            {
+                                <span class="text-emerald-600">Active</span>
+                            }
+                            else
+                            {
+                                <span class="text-red-600">Inactive</span>
+                            }
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Start Date -->
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                        <i class="fas fa-calendar-alt text-gray-500"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Start Date</p>
+                        <p class="font-medium text-gray-900">@Model?.StartDate.ToString("MMM dd, yyyy")</p>
+                    </div>
+                </div>
+
+                <!-- End Date -->
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                        <i class="fas fa-calendar-check text-gray-500"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">End Date</p>
+                        <p class="font-medium text-gray-900">@(Model?.EndDate?.ToString("MMM dd, yyyy") ?? "Not Set")</p>
+                    </div>
+                </div>
+
+                <!-- Created Date -->
+                <div class="flex items-start gap-3 md:col-span-2">
+                    <div class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                        <i class="fas fa-clock text-gray-500"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Created At</p>
+                        <p class="font-medium text-gray-900">@Model?.CreatedAt.ToString("MMM dd, yyyy hh:mm tt")</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="BatchId" />
+        <div class="flex gap-3">
+            <button type="submit" class="btn btn-danger">
+                <i class="fas fa-trash mr-2" aria-hidden="true"></i>Delete Batch
+            </button>
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="fas fa-times mr-2" aria-hidden="true"></i>Cancel
+            </a>
+        </div>
+    </form>
+</div>

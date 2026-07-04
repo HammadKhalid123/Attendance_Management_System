@@ -1,0 +1,173 @@
+@{
+    ViewData["Title"] = "Course Details";
+
+    // Safe casting of StudentCourse and AttendanceRecords
+    var studentCourse = ViewBag.StudentCourse;
+    var attendanceRecords = ViewBag.AttendanceRecords as IEnumerable<dynamic> ?? new List<dynamic>();
+}
+
+<!-- Page Header -->
+<div class="page-header">
+    <div class="d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center">
+            <a asp-action="MyCourses" class="btn btn-outline-secondary me-3">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+            <div>
+                <h1>@studentCourse?.Course?.CourseName</h1>
+                <p class="subtitle mb-0">@studentCourse?.Course?.CourseCode</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (studentCourse != null)
+{
+    <!-- Course Info Card -->
+    <div class="row mb-4">
+        <div class="col-lg-5 mb-4 mb-lg-0">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <h5 class="card-title mb-4 text-primary">
+                        <i class="fas fa-info-circle me-2"></i>Course Information
+                    </h5>
+                    
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="me-3 text-center" style="width: 40px;">
+                            <i class="fas fa-hashtag fa-lg text-muted"></i>
+                        </div>
+                        <div>
+                            <label class="text-muted small d-block">Course Code</label>
+                            <span class="fw-bold fs-5">@studentCourse.Course.CourseCode</span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="me-3 text-center" style="width: 40px;">
+                            <i class="fas fa-book fa-lg text-muted"></i>
+                        </div>
+                        <div>
+                            <label class="text-muted small d-block">Course Name</label>
+                            <span class="fw-bold">@studentCourse.Course.CourseName</span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="me-3 text-center" style="width: 40px;">
+                            <i class="fas fa-clock fa-lg text-muted"></i>
+                        </div>
+                        <div>
+                            <label class="text-muted small d-block">Credit Hours</label>
+                            <span class="fw-bold">@studentCourse.Course.CreditHours</span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="me-3 text-center" style="width: 40px;">
+                            <i class="fas fa-users fa-lg text-muted"></i>
+                        </div>
+                        <div>
+                            <label class="text-muted small d-block">Section</label>
+                            <span class="fw-bold">@studentCourse.Section.SectionName</span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center">
+                        <div class="me-3 text-center" style="width: 40px;">
+                            <i class="fas fa-chalkboard-teacher fa-lg text-muted"></i>
+                        </div>
+                        <div>
+                            <label class="text-muted small d-block">Teacher</label>
+                            <span class="fw-bold">
+                                @if (ViewBag.Teacher != null)
+                                {
+                                    @ViewBag.Teacher.FirstName @ViewBag.Teacher.LastName
+                                }
+                                else
+                                {
+                                    <span class="text-muted fst-italic">Not Assigned</span>
+                                }
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-7">
+            <div class="table-card h-100">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-list me-2"></i>Attendance Records</h5>
+                </div>
+                <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+                    @if (attendanceRecords.Any())
+                    {
+                        <table class="table mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Remarks</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var record in attendanceRecords)
+                                {
+                                    var date = record.Date;
+                                    var status = record.Status;
+                                    var remarks = record.Remarks;
+
+                                    <tr>
+                                        <td>
+                                            @if (date != null)
+                                            {
+                                                @(((DateOnly)date).ToString("ddd, MMM dd, yyyy"))
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted">—</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (status == "Present")
+                                            {
+                                                <span class="badge bg-success">Present</span>
+                                            }
+                                            else if (status == "Absent")
+                                            {
+                                                <span class="badge bg-danger">Absent</span>
+                                            }
+                                            else if (status == "Leave")
+                                            {
+                                                <span class="badge bg-warning">Leave</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-secondary">@status</span>
+                                            }
+                                        </td>
+                                        <td>@(string.IsNullOrEmpty(remarks?.ToString()) ? "—" : remarks)</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                    else
+                    {
+                        <div class="text-center py-5 text-muted">
+                            <i class="fas fa-calendar-times fa-2x mb-2"></i>
+                            <p class="mb-0">No attendance records yet</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-danger">
+        <i class="fas fa-exclamation-triangle me-2"></i>
+        <strong>Error:</strong> Course information not available.
+    </div>
+}

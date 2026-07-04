@@ -1,0 +1,293 @@
+@{
+    ViewData["Title"] = "My Courses";
+
+    var coursesWithAttendance = ViewBag.CoursesWithAttendance as IEnumerable<dynamic> ?? new List<dynamic>();
+    var totalCourses = coursesWithAttendance.Count();
+}
+
+<style>
+    /* Course Card Styles */
+    .course-card {
+        background: #ffffff;
+        border-radius: 16px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+        transition: all 0.3s ease;
+        overflow: hidden;
+    }
+    
+    .course-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 28px rgba(102, 126, 234, 0.15);
+        border-color: #c7d2fe;
+    }
+    
+    .course-header {
+        padding: 1rem 1.25rem;
+        border-bottom: 1px solid #f1f5f9;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+    }
+    
+    .course-title {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 0.25rem;
+        line-height: 1.4;
+    }
+    
+    .course-code {
+        font-size: 0.8rem;
+        color: #64748b;
+        font-weight: 500;
+    }
+    
+    .attendance-badge {
+        padding: 0.5rem 0.875rem;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        min-width: 55px;
+        text-align: center;
+    }
+    
+    .attendance-badge.good {
+        background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+        color: #166534;
+    }
+    
+    .attendance-badge.warning {
+        background: linear-gradient(135deg, #fef3c7, #fde68a);
+        color: #92400e;
+    }
+    
+    .attendance-badge.danger {
+        background: linear-gradient(135deg, #fee2e2, #fecaca);
+        color: #991b1b;
+    }
+    
+    .course-body {
+        padding: 1rem 1.25rem;
+    }
+    
+    .info-item {
+        display: flex;
+        align-items: center;
+        padding: 0.625rem 0;
+    }
+    
+    .info-item:not(:last-child) {
+        border-bottom: 1px solid #f8fafc;
+    }
+    
+    .info-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 0.75rem;
+        font-size: 0.8rem;
+    }
+    
+    .info-label {
+        font-size: 0.7rem;
+        color: #94a3b8;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+    }
+    
+    .info-value {
+        font-weight: 600;
+        color: #334155;
+        font-size: 0.9rem;
+    }
+    
+    .course-footer {
+        padding: 1rem 1.25rem;
+        border-top: 1px solid #f1f5f9;
+    }
+    
+    .view-btn {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        border: none;
+        padding: 0.7rem;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 0.875rem;
+        box-shadow: 0 3px 10px rgba(102, 126, 234, 0.3);
+        transition: all 0.3s ease;
+    }
+    
+    .view-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 16px rgba(102, 126, 234, 0.4);
+        color: white;
+    }
+    
+    /* Dark Mode */
+    .dark-mode .course-card {
+        background: #1e293b;
+        border-color: #334155;
+    }
+    
+    .dark-mode .course-card:hover {
+        border-color: #475569;
+    }
+    
+    .dark-mode .course-header {
+        border-bottom-color: #334155;
+    }
+    
+    .dark-mode .course-title {
+        color: #f1f5f9;
+    }
+    
+    .dark-mode .course-code {
+        color: #94a3b8;
+    }
+    
+    .dark-mode .info-item {
+        border-bottom-color: #293548;
+    }
+    
+    .dark-mode .info-value {
+        color: #e2e8f0;
+    }
+    
+    .dark-mode .course-footer {
+        border-top-color: #334155;
+    }
+
+    /* Grid Layout */
+    .courses-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    @@media (min-width: 768px) {
+        .courses-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+    
+    @@media (min-width: 1024px) {
+        .courses-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    /* Helper classes to replace Bootstrap if missing */
+    .d-flex { display: flex !important; }
+    .flex-column { flex-direction: column !important; }
+    .justify-content-between { justify-content: space-between !important; }
+    .align-items-center { align-items: center !important; }
+    .w-100 { width: 100% !important; }
+    .h-100 { height: 100% !important; }
+    .g-4 { gap: 1.5rem !important; }
+    .me-2 { margin-right: 0.5rem !important; }
+    .mb-4 { margin-bottom: 1.5rem !important; }
+    .text-center { text-align: center !important; }
+    .py-5 { padding-top: 3rem !important; padding-bottom: 3rem !important; }
+    .text-muted { color: #6c757d !important; }
+</style>
+
+<!-- Page Header -->
+<div class="page-header" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
+    <div class="d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center">
+            <div style="width: 44px; height: 44px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                <i class="fas fa-book-open" style="color: white; font-size: 1.1rem;"></i>
+            </div>
+            <div>
+                <h1 style="font-size: 1.35rem; font-weight: 700; color: #1e293b; margin: 0;">My Courses</h1>
+                <p style="color: #64748b; margin: 0; font-size: 0.875rem;">View your enrolled courses and attendance</p>
+            </div>
+        </div>
+        <div style="background: linear-gradient(135deg, #ede9fe, #ddd6fe); padding: 0.5rem 1rem; border-radius: 10px;">
+            <span style="font-size: 1.25rem; font-weight: 700; color: #7c3aed;">@totalCourses</span>
+            <span style="color: #6d28d9; font-size: 0.85rem; margin-left: 0.25rem;">Enrolled</span>
+        </div>
+    </div>
+</div>
+
+@if (coursesWithAttendance.Any())
+{
+    <!-- Courses Grid -->
+    <div class="courses-grid">
+        @foreach (var course in coursesWithAttendance)
+        {
+            var pct = (int)course.AttendancePercentage;
+            var badgeClass = pct >= 75 ? "good" : pct >= 60 ? "warning" : "danger";
+            
+            <div class="course-card h-100 d-flex flex-column">
+                    <!-- Card Header -->
+                    <div class="course-header">
+                        <div style="flex: 1; padding-right: 0.75rem;">
+                            <div class="course-title">@course.Course.CourseName</div>
+                            <div class="course-code">@course.Course.CourseCode</div>
+                        </div>
+                        <div class="attendance-badge @badgeClass">@pct%</div>
+                    </div>
+                    
+                    <!-- Card Body -->
+                    <div class="course-body" style="flex: 1;">
+                        <div class="info-item">
+                            <div class="info-icon" style="background: #ede9fe;">
+                                <i class="fas fa-users" style="color: #7c3aed;"></i>
+                            </div>
+                            <div>
+                                <div class="info-label">Section</div>
+                                <div class="info-value">@course.Section.SectionName</div>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon" style="background: #e0e7ff;">
+                                <i class="fas fa-graduation-cap" style="color: #4f46e5;"></i>
+                            </div>
+                            <div>
+                                <div class="info-label">Batch</div>
+                                <div class="info-value">@course.Section.Batch.BatchName</div>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon" style="background: #fef3c7;">
+                                <i class="fas fa-star" style="color: #d97706;"></i>
+                            </div>
+                            <div>
+                                <div class="info-label">Credits</div>
+                                <div class="info-value">@course.Course.CreditHours</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Card Footer -->
+                    <div class="course-footer">
+                        <a asp-action="CourseDetails" asp-route-id="@course.CourseId" class="btn view-btn w-100">
+                            <i class="fas fa-eye me-2"></i>View Details
+                        </a>
+                    </div>
+                </div>
+        }
+    </div>
+}
+else
+{
+    <div class="course-card">
+        <div class="text-center py-5">
+            <div style="width: 70px; height: 70px; background: #ede9fe; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem;">
+                <i class="fas fa-book-open" style="font-size: 1.75rem; color: #7c3aed;"></i>
+            </div>
+            <h5 style="color: #1e293b; font-weight: 600; margin-bottom: 0.5rem;">No Courses Enrolled</h5>
+            <p class="text-muted mb-4" style="font-size: 0.9rem;">You are not enrolled in any courses yet.</p>
+            <a asp-action="Index" class="btn view-btn">
+                <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+            </a>
+        </div>
+    </div>
+}

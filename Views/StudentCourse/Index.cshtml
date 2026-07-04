@@ -1,0 +1,110 @@
+@model IEnumerable<AttendanceManagementSystem.Models.StudentCourse>
+
+@{
+    ViewData["Title"] = "Student-Course Assignments";
+}
+
+<div class="space-y-6">
+    <!-- Page Header -->
+    <div class="flex items-center justify-between">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">Student-Course Assignments</h1>
+            <p class="text-gray-600">Manage student enrollments in courses</p>
+        </div>
+        <div class="flex items-center gap-4">
+            <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
+                    <i class="fas fa-search"></i>
+                </span>
+                <input type="text" id="studentSearch" placeholder="Search student name..." 
+                       class="pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all w-64" />
+            </div>
+            <a asp-action="Create" class="btn btn-primary">
+                <i class="fas fa-plus mr-2" aria-hidden="true"></i>
+                Create New Assignment
+            </a>
+        </div>
+    </div>
+
+    <!-- Table Card -->
+    <div class="card">
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            <i class="fas fa-user-graduate mr-2 text-teal-600" aria-hidden="true"></i>Student
+                        </th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            <i class="fas fa-book mr-2 text-teal-600" aria-hidden="true"></i>Course
+                        </th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            <i class="fas fa-layer-group mr-2 text-teal-600" aria-hidden="true"></i>Section
+                        </th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            <i class="fas fa-info-circle mr-2 text-teal-600" aria-hidden="true"></i>Status
+                        </th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            <i class="fas fa-calendar mr-2 text-teal-600" aria-hidden="true"></i>Enrolled At
+                        </th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            Actions
+                        </th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                    @if (Model != null && Model.Any())
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                                    @item.Student?.FirstName @item.Student?.LastName
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                                    @item.Course?.CourseName
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                                    @item.Section?.SectionName
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                        <i class="fas fa-check-circle mr-1" aria-hidden="true"></i>
+                                        @item.Status
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                                    @item.EnrolledAt.ToString("MMM dd, yyyy")
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                    @await Html.PartialAsync("_ActionButtons", new ActionButtonsViewModel
+                                    {
+                                        Id = item.StudentCourseId,
+                                        DetailsAriaLabel = $"View details for {item.Student?.FirstName} {item.Student?.LastName}",
+                                        EditAriaLabel = $"Edit assignment for {item.Student?.FirstName} {item.Student?.LastName}",
+                                        DeleteAriaLabel = $"Delete assignment for {item.Student?.FirstName} {item.Student?.LastName}"
+                                    })
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="px-6 py-12 text-center">
+                                <div class="text-gray-400">
+                                    <i class="fas fa-inbox text-4xl mb-3" aria-hidden="true"></i>
+                                    <p class="text-gray-500">No student-course assignments found.</p>
+                                    <a asp-action="Create" class="btn btn-primary mt-4">
+                                        <i class="fas fa-plus mr-2" aria-hidden="true"></i>
+                                        Create First Assignment
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

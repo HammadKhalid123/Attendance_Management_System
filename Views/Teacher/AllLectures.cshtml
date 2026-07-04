@@ -1,0 +1,510 @@
+@model IEnumerable<AttendanceManagementSystem.Controllers.LectureViewModel>
+
+@{
+    ViewData["Title"] = "All Lectures";
+    Layout = "~/Views/Shared/_TeacherLayout.cshtml";
+}
+
+<style>
+    /* Enhanced Table Card */
+    .styled-table-card {
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        border: 1px solid #e2e8f0;
+        overflow: hidden;
+        margin-bottom: 2rem;
+    }
+    
+    .styled-table-card .card-header {
+        background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+        padding: 1.25rem 1.5rem;
+        border-bottom: none;
+    }
+    
+    .styled-table-card .card-header h6 {
+        color: white;
+        font-weight: 600;
+        font-size: 1rem;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    .styled-table-card .card-header h6 i {
+        font-size: 1.1rem;
+    }
+    
+    .styled-table-card .card-body {
+        padding: 0;
+    }
+    
+    /* Enhanced Table Styles */
+    .enhanced-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 0;
+    }
+    
+    .enhanced-table thead {
+        background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    }
+    
+    .enhanced-table thead th {
+        padding: 1rem 1.25rem;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #475569;
+        border-bottom: 2px solid #e2e8f0;
+        text-align: left;
+    }
+    
+    .enhanced-table thead th:last-child {
+        text-align: center;
+        min-width: 150px;
+    }
+    
+    .enhanced-table tbody tr {
+        transition: all 0.2s ease;
+        border-bottom: 1px solid #f1f5f9;
+    }
+    
+    .enhanced-table tbody tr:hover {
+        background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    }
+    
+    .enhanced-table tbody tr:last-child {
+        border-bottom: none;
+    }
+    
+    .enhanced-table tbody td {
+        padding: 1rem 1.25rem;
+        font-size: 0.9rem;
+        color: #334155;
+        vertical-align: middle;
+        overflow: visible;
+    }
+    
+    .enhanced-table tbody td:last-child {
+        text-align: center;
+        overflow: visible;
+    }
+    
+    /* Date Time Cell */
+    .datetime-cell {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+    
+    .datetime-cell .date {
+        font-weight: 600;
+        color: #1e293b;
+    }
+    
+    .datetime-cell .time {
+        font-size: 0.8rem;
+        color: #64748b;
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+    }
+    
+    .datetime-cell .time i {
+        color: #3b82f6;
+        font-size: 0.7rem;
+    }
+    
+    /* Course Cell */
+    .course-cell {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+    
+    .course-cell .course-code {
+        font-weight: 700;
+        color: #3b82f6;
+        font-size: 0.85rem;
+    }
+    
+    .course-cell .course-name {
+        color: #475569;
+        font-size: 0.85rem;
+    }
+    
+    /* Section Badge */
+    .badge-section {
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: white;
+        padding: 0.35rem 0.75rem;
+        border-radius: 6px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        display: inline-block;
+    }
+    
+    /* Status Badges */
+    .status-badge {
+        padding: 0.4rem 0.85rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+    }
+    
+    .status-badge.ongoing {
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: white;
+    }
+    
+    .status-badge.completed {
+        background: linear-gradient(135deg, #64748b, #475569);
+        color: white;
+    }
+    
+    .status-badge.pending {
+        background: linear-gradient(135deg, #f59e0b, #d97706);
+        color: white;
+    }
+    
+    .status-badge i {
+        font-size: 0.7rem;
+    }
+    
+    /* Action Buttons */
+    .action-buttons {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .action-btn {
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 0.4rem;
+        text-decoration: none !important;
+        white-space: nowrap;
+        line-height: 1.2;
+        min-width: fit-content;
+        overflow: visible;
+    }
+    
+    .action-btn i.fas,
+    .action-btn i.fa {
+        font-size: 0.85rem !important;
+        color: white !important;
+        display: inline-block !important;
+        vertical-align: middle;
+    }
+    
+    .action-btn.attendance {
+        background: linear-gradient(135deg, #3b82f6, #2563eb);
+        color: white;
+    }
+    
+    .action-btn.attendance:hover {
+        background: linear-gradient(135deg, #2563eb, #1d4ed8);
+        transform: translateY(-1px);
+        color: white;
+    }
+    
+    .action-btn.view {
+        background: linear-gradient(135deg, #8b5cf6, #7c3aed) !important;
+        color: white !important;
+        box-shadow: 0 2px 4px rgba(139, 92, 246, 0.3);
+    }
+    
+    .action-btn.view:hover {
+        background: linear-gradient(135deg, #7c3aed, #6d28d9) !important;
+        transform: translateY(-1px);
+        color: white !important;
+        box-shadow: 0 4px 8px rgba(139, 92, 246, 0.4);
+    }
+    
+    .action-btn.locked {
+        background: linear-gradient(135deg, #ef4444, #dc2626);
+        color: white;
+        cursor: not-allowed;
+        opacity: 0.7;
+    }
+    
+    .action-btn.request {
+        background: linear-gradient(135deg, #f59e0b, #d97706);
+        color: white;
+    }
+    
+    .action-btn.request:hover {
+        background: linear-gradient(135deg, #d97706, #b45309);
+        transform: translateY(-1px);
+    }
+    
+    .action-btn.requested {
+        background: linear-gradient(135deg, #06b6d4, #0891b2);
+        color: white;
+        cursor: not-allowed;
+        opacity: 0.7;
+    }
+    
+    /* Empty State */
+    .empty-state-box {
+        text-align: center;
+        padding: 4rem 2rem;
+        color: #64748b;
+    }
+    
+    .empty-state-box i {
+        font-size: 4rem;
+        color: #cbd5e1;
+        margin-bottom: 1rem;
+    }
+    
+    .empty-state-box h5 {
+        color: #475569;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+    
+    .empty-state-box p {
+        color: #94a3b8;
+    }
+    
+    /* Page Header */
+    .page-header-box {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+    }
+    
+    .page-header-box h1 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #1e293b;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+    
+    .page-header-box h1 i {
+        color: #3b82f6;
+    }
+    
+    .lecture-count-badge {
+        background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.875rem;
+        font-weight: 600;
+    }
+    
+    /* Dark Mode Styles */
+    .dark-mode .styled-table-card {
+        background: linear-gradient(145deg, #1e293b, #1a2435);
+        border-color: #334155;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    
+    .dark-mode .styled-table-card .card-header {
+        background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+    }
+    
+    .dark-mode .enhanced-table thead {
+        background: linear-gradient(135deg, #1e293b 0%, #162033 100%);
+    }
+    
+    .dark-mode .enhanced-table thead th {
+        color: #94a3b8;
+        border-bottom-color: #334155;
+    }
+    
+    .dark-mode .enhanced-table tbody tr {
+        border-bottom-color: #334155;
+    }
+    
+    .dark-mode .enhanced-table tbody tr:hover {
+        background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(99, 102, 241, 0.1) 100%);
+    }
+    
+    .dark-mode .enhanced-table tbody td {
+        color: #e2e8f0;
+    }
+    
+    .dark-mode .datetime-cell .date {
+        color: #f1f5f9;
+    }
+    
+    .dark-mode .datetime-cell .time {
+        color: #94a3b8;
+    }
+    
+    .dark-mode .course-cell .course-code {
+        color: #60a5fa;
+    }
+    
+    .dark-mode .course-cell .course-name {
+        color: #cbd5e1;
+    }
+    
+    .dark-mode .page-header-box h1 {
+        color: #f1f5f9;
+    }
+    
+    .dark-mode .empty-state-box {
+        color: #94a3b8;
+    }
+    
+    .dark-mode .empty-state-box i {
+        color: #475569;
+    }
+    
+    .dark-mode .empty-state-box h5 {
+        color: #e2e8f0;
+    }
+</style>
+
+<div class="container-fluid">
+    <div class="page-header-box">
+        <h1><i class="fas fa-calendar-check"></i> All Lectures</h1>
+        @if (Model != null && Model.Any())
+        {
+            <span class="lecture-count-badge">
+                <i class="fas fa-list me-1"></i> @Model.Count() Lectures
+            </span>
+        }
+    </div>
+
+    <div class="styled-table-card">
+        <div class="card-header">
+            <h6><i class="fas fa-history"></i> Lecture History</h6>
+        </div>
+        <div class="card-body">
+            @if (Model != null && Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="enhanced-table">
+                        <thead>
+                            <tr>
+                                <th><i class="fas fa-calendar-alt me-1"></i> Date & Time</th>
+                                <th><i class="fas fa-book me-1"></i> Course</th>
+                                <th><i class="fas fa-users me-1"></i> Section</th>
+                                <th><i class="fas fa-info-circle me-1"></i> Status</th>
+                                <th><i class="fas fa-cog me-1"></i> Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                var now = DateTime.UtcNow;
+                                var attendanceExpired = item.AttendanceEndWindow.HasValue && now > item.AttendanceEndWindow.Value;
+                                var lectureEnded = now > item.ScheduledEnd;
+                                
+                                <tr>
+                                    <td>
+                                        <div class="datetime-cell">
+                                            <span class="date">@item.ScheduledStart.ToString("MMM dd, yyyy")</span>
+                                            <span class="time">
+                                                <i class="fas fa-clock"></i>
+                                                @item.ScheduledStart.ToString("hh:mm tt")
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="course-cell">
+                                            <span class="course-code">@item.CourseCode</span>
+                                            <span class="course-name">@item.CourseName</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge-section">@item.SectionName</span>
+                                    </td>
+                                    <td>
+                                        @if (item.Status == "Ongoing")
+                                        {
+                                            <span class="status-badge ongoing">
+                                                <i class="fas fa-circle"></i> Ongoing
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="status-badge completed">
+                                                <i class="fas fa-check"></i> Completed
+                                            </span>
+                                        }
+                                        @if (item.HasPendingUnlockRequest)
+                                        {
+                                            <span class="status-badge pending ms-1" title="Unlock request pending admin approval">
+                                                <i class="fas fa-clock"></i> Unlock Pending
+                                            </span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            @if (item.IsLockedByTime && !lectureEnded)
+                                            {
+                                                <button type="button" class="action-btn locked" disabled title="Attendance is locked">
+                                                    <i class="fas fa-lock"></i> Locked
+                                                </button>
+                                                @if (!item.HasPendingUnlockRequest)
+                                                {
+                                                    <form asp-action="RequestAttendanceUnlock" asp-route-id="@item.LectureSessionId" method="post" style="display: inline;">
+                                                        <button type="submit" class="action-btn request" title="Request admin to unlock">
+                                                            <i class="fas fa-unlock"></i> Request
+                                                        </button>
+                                                    </form>
+                                                }
+                                                else
+                                                {
+                                                    <button type="button" class="action-btn requested" disabled title="Request already pending">
+                                                        <i class="fas fa-hourglass-half"></i> Requested
+                                                    </button>
+                                                }
+                                            }
+                                            else if (!lectureEnded)
+                                            {
+                                                <a asp-action="LectureAttendance" asp-route-id="@item.LectureSessionId" class="action-btn attendance">
+                                                    <i class="fas fa-check-circle"></i> Attendance
+                                                </a>
+                                            }
+                                            else
+                                            {
+                                                <a asp-action="LectureAttendance" asp-route-id="@item.LectureSessionId" class="action-btn view">
+                                                    <i class="fas fa-eye"></i> View
+                                                </a>
+                                            }
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="empty-state-box">
+                    <i class="fas fa-calendar-times"></i>
+                    <h5>No Lectures Found</h5>
+                    <p>You don't have any lecture history yet.</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>

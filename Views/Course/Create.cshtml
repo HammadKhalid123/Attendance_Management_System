@@ -1,0 +1,138 @@
+@model AttendanceManagementSystem.Models.Course
+
+@{
+    ViewData["Title"] = "Create Course";
+}
+
+<div class="max-w-2xl mx-auto space-y-6">
+    <!-- Page Header -->
+    <div class="flex items-center gap-4">
+        <a asp-action="Index" class="btn btn-secondary" aria-label="Back to courses">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+        </a>
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">Create Course</h1>
+            <p class="text-gray-600">Add a new course to the system</p>
+        </div>
+    </div>
+
+    <!-- Form Card -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="text-lg font-semibold text-gray-900">
+                <i class="fas fa-book text-purple-600 mr-2" aria-hidden="true"></i>
+                Course Details
+            </h2>
+        </div>
+        <div class="card-body">
+            <form asp-action="Create" method="post" class="space-y-6" novalidate>
+                <div asp-validation-summary="ModelOnly" class="bg-red-50 text-red-700 p-4 rounded-lg text-sm"></div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Course Code -->
+                    <div class="form-group">
+                        <label asp-for="CourseCode" class="form-label">
+                            Course Code <span class="text-red-500" aria-hidden="true">*</span>
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none" aria-hidden="true">
+                                <i class="fas fa-hashtag text-gray-400"></i>
+                            </div>
+                            <input asp-for="CourseCode" 
+                                   class="form-control pl-10" 
+                                   placeholder="e.g., CS101"
+                                   required
+                                   aria-describedby="courseCodeHelp" />
+                        </div>
+                        <span asp-validation-for="CourseCode" class="form-error"></span>
+                        <p id="courseCodeHelp" class="text-xs text-gray-500 mt-1">Unique identifier for the course</p>
+                    </div>
+
+                    <!-- Credit Hours -->
+                    <div class="form-group">
+                        <label asp-for="CreditHours" class="form-label">
+                            Credit Hours <span class="text-red-500" aria-hidden="true">*</span>
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none" aria-hidden="true">
+                                <i class="fas fa-clock text-gray-400"></i>
+                            </div>
+                            <input asp-for="CreditHours" 
+                                   type="number" 
+                                   min="1" 
+                                   max="6"
+                                   class="form-control pl-10" 
+                                   placeholder="e.g., 3"
+                                   required />
+                        </div>
+                        <span asp-validation-for="CreditHours" class="form-error"></span>
+                    </div>
+                </div>
+
+                <!-- Course Name -->
+                <div class="form-group">
+                    <label asp-for="CourseName" class="form-label">
+                        Course Name <span class="text-red-500" aria-hidden="true">*</span>
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none" aria-hidden="true">
+                            <i class="fas fa-book-open text-gray-400"></i>
+                        </div>
+                        <input asp-for="CourseName" 
+                               class="form-control pl-10" 
+                               placeholder="e.g., Introduction to Computer Science"
+                               required />
+                    </div>
+                    <span asp-validation-for="CourseName" class="form-error"></span>
+                </div>
+
+                <!-- Description -->
+                <div class="form-group">
+                    <label asp-for="Description" class="form-label">
+                        Description
+                    </label>
+                    <textarea asp-for="Description" 
+                              class="form-control" 
+                              rows="4"
+                              placeholder="Brief description of the course content and objectives..."></textarea>
+                    <span asp-validation-for="Description" class="form-error"></span>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="flex justify-end gap-3 pt-4 border-t border-gray-200">
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="fas fa-times" aria-hidden="true"></i>
+                        Cancel
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save" aria-hidden="true"></i>
+                        Create Course
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Help Card -->
+    <div class="card bg-blue-50 border-blue-200">
+        <div class="card-body">
+            <div class="flex items-start gap-3">
+                <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                    <i class="fas fa-info-circle text-blue-600"></i>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-blue-900">Tips for Creating Courses</h3>
+                    <ul class="mt-2 text-sm text-blue-700 space-y-1">
+                        <li><i class="fas fa-check mr-1" aria-hidden="true"></i> Use consistent naming conventions for course codes</li>
+                        <li><i class="fas fa-check mr-1" aria-hidden="true"></i> Credit hours typically range from 1 to 6</li>
+                        <li><i class="fas fa-check mr-1" aria-hidden="true"></i> Add detailed descriptions to help students understand course content</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

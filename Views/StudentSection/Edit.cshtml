@@ -1,0 +1,110 @@
+@model AttendanceManagementSystem.Models.StudentSection
+
+<div class="max-w-3xl mx-auto p-6 bg-white shadow rounded-md">
+    <h2 class="text-2xl font-bold mb-4">Edit Student-Section Assignment</h2>
+
+    <form asp-action="Edit" id="studentSectionForm" class="space-y-4">
+        <input type="hidden" asp-for="StudentSectionId" />
+        <div asp-validation-summary="ModelOnly" class="text-red-600"></div>
+
+        <!-- Batch -->
+        <div>
+            <label class="block font-medium text-gray-700">Batch</label>
+            <select id="BatchId" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-200"
+                    asp-items="ViewBag.BatchId"></select>
+        </div>
+
+        <!-- Section -->
+        <div>
+            <label class="block font-medium text-gray-700">Section</label>
+            <select id="SectionId" asp-for="SectionId"
+                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-200"
+                    asp-items="ViewBag.SectionId"></select>
+        </div>
+
+        <!-- Student -->
+        <div>
+            <label class="block font-medium text-gray-700">Student</label>
+            <select id="StudentId" asp-for="StudentId"
+                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-200"
+                    asp-items="ViewBag.StudentId"></select>
+        </div>
+
+        <!-- Enrolled At -->
+        <div>
+            <label asp-for="EnrolledAt" class="block font-medium text-gray-700"></label>
+            <input asp-for="EnrolledAt" type="datetime-local"
+                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-200" />
+            <span asp-validation-for="EnrolledAt" class="text-red-500 text-sm"></span>
+        </div>
+
+        <div class="flex justify-end space-x-2">
+            <a asp-action="Index" class="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400">Back</a>
+            <button type="submit" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700">Save</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        $(function () {
+            function loadStudents(sectionId, selectedStudentId) {
+                if (!sectionId) {
+                    $('#StudentId').html('<option value="">--Select Student--</option>');
+                    return;
+                }
+                $.getJSON('/User/GetStudentsBySection/' + sectionId, function (students) {
+                    console.log("Students returned:", students);
+                    var options = '<option value="">--Select Student--</option>';
+                    $.each(students, function (i, st) {
+                        var selected = st.userId == selectedStudentId ? 'selected' : '';
+                        options += '<option value="' + st.userId + '" ' + selected + '>' + st.firstName + ' ' + st.lastName + '</option>';
+                    });
+                    $('#StudentId').html(options);
+                });
+            }
+
+            // Batch change → update sections
+            $('#BatchId').change(function () {
+                var batchId = $(this).val();
+                if (!batchId) return;
+                $.getJSON('/Section/GetByBatch/' + batchId, function (sections) {
+                    var options = '<option value="">--Select Section--</option>';
+                    $.each(sections, function (i, s) {
+                        options += '<option value="' + s.sectionId + '">' + s.sectionName + '</option>';
+                    });
+                    $('#SectionId').html(options);
+                });
+            });
+
+            // Section change → load students
+            $('#SectionId').change(function () {
+                var sectionId = $(this).val();
+                loadStudents(sectionId, '@Model.StudentId');
+            });
+
+            // On page load (Edit)
+            var selectedBatchId = '@Model.Section.BatchId';
+            var selectedSectionId = '@Model.SectionId';
+            if (selectedBatchId) {
+                $.getJSON('/Section/GetByBatch/' + selectedBatchId, function (sections) {
+                    var options = '<option value="">--Select Section--</option>';
+                    $.each(sections, function (i, s) {
+                        var selected = s.sectionId == selectedSectionId ? 'selected' : '';
+                        options += '<option value="' + s.sectionId + '" ' + selected + '>' + s.sectionName + '</option>';
+                    });
+                    $('#SectionId').html(options);
+
+                    // Load students for selected section
+                    loadStudents(selectedSectionId, '@Model.StudentId');
+                });
+            }
+
+            // Form validation
+            $('#studentSectionForm').submit(function () {
+                if (!$(this).valid()) return false;
+            });
+        });
+    </script>
+}

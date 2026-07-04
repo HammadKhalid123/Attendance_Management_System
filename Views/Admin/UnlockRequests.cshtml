@@ -1,0 +1,122 @@
+@model IEnumerable<AttendanceManagementSystem.Models.AttendanceUnlockRequest>
+
+@{
+    ViewData["Title"] = "Unlock Requests";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Attendance Unlock Requests</h1>
+    </div>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-info alert-dismissible fade show" role="alert">
+            @TempData["Message"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">
+                <i class="fas fa-unlock text-warning me-2"></i>Pending Unlock Requests
+            </h6>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover" width="100%" cellspacing="0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Course</th>
+                            <th>Section</th>
+                            <th>Teacher</th>
+                            <th>Lecture Date & Time</th>
+                            <th>Requested At</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var request in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <strong>@request.LectureSession?.Course?.CourseName</strong>
+                                        <br />
+                                        <small class="text-muted">@request.LectureSession?.Course?.CourseCode</small>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-secondary">
+                                            @request.LectureSession?.Section?.SectionName
+                                        </span>
+                                    </td>
+                                    <td>
+                                        @request.RequestedByTeacher?.FirstName @request.RequestedByTeacher?.LastName
+                                    </td>
+                                    <td>
+                                        @request.LectureSession?.ScheduledStart.ToString("g")
+                                        <br />
+                                        <small class="text-muted">
+                                            @if (DateTime.UtcNow > request.LectureSession?.ScheduledStart)
+                                            {
+                                                var minutesAgo = (DateTime.UtcNow - request.LectureSession?.ScheduledStart)?.TotalMinutes;
+                                                <span>@Math.Round(minutesAgo ?? 0) mins ago</span>
+                                            }
+                                        </small>
+                                    </td>
+                                    <td>
+                                        @request.RequestedAt.ToString("g")
+                                        <br />
+                                        <small class="text-muted">
+                                            @{
+                                                var timeAgo = DateTime.UtcNow - request.RequestedAt;
+                                                if (timeAgo.TotalMinutes < 1)
+                                                {
+                                                    <span>just now</span>
+                                                }
+                                                else if (timeAgo.TotalMinutes < 60)
+                                                {
+                                                    <span>@Math.Round(timeAgo.TotalMinutes) min ago</span>
+                                                }
+                                                else
+                                                {
+                                                    <span>@Math.Round(timeAgo.TotalHours) hrs ago</span>
+                                                }
+                                            }
+                                        </small>
+                                    </td>
+                                    <td>
+                                        <div style="display: flex; gap: 0.5rem;">
+                                            <form asp-action="ApproveUnlock" asp-route-requestId="@request.UnlockRequestId" method="post" style="display: inline;">
+                                                <button type="submit" class="btn btn-sm btn-success" title="Approve unlock request">
+                                                    <i class="fas fa-check"></i> Approve
+                                                </button>
+                                            </form>
+                                            <form asp-action="RejectUnlock" asp-route-requestId="@request.UnlockRequestId" method="post" style="display: inline;">
+                                                <button type="submit" class="btn btn-sm btn-danger" title="Reject unlock request">
+                                                    <i class="fas fa-times"></i> Reject
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center py-4">
+                                    <i class="fas fa-check-circle text-success" style="font-size: 2rem;"></i>
+                                    <p class="mt-2">No pending unlock requests</p>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,5 @@
+/* Tailwind CSS input file.
+   This gets compiled to /wwwroot/css/styles.css by the npm script.
+*/
+
+@import "tailwindcss";

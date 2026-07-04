@@ -1,0 +1,127 @@
+@model AttendanceManagementSystem.Models.StudentSectionCreateViewModel
+
+@{
+    ViewData["Title"] = "Assign Student to Section";
+}
+
+<div class="space-y-6">
+    <!-- Page Header -->
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">
+                <i class="fas fa-user-plus text-teal-600 mr-2" aria-hidden="true"></i>
+                Assign Student to Section
+            </h1>
+            <p class="text-gray-600 mt-1">Create new student-section assignments</p>
+        </div>
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+            Back to Assignments
+        </a>
+    </div>
+
+    <!-- Form Card -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">
+                <i class="fas fa-plus-circle text-teal-600 mr-2" aria-hidden="true"></i>
+                Assignment Details
+            </h2>
+        </div>
+        <div class="card-body">
+            <form asp-action="Create" id="studentSectionForm" method="post">
+                <div asp-validation-summary="All" class="alert alert-danger mb-4" id="validationSummary" style="display:none"></div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Section Selection -->
+                    <div class="form-group">
+                        <label asp-for="SectionId" class="form-label">
+                            Section <span class="text-red-500">*</span>
+                        </label>
+                        <select asp-for="SectionId"
+                                asp-items="Model.Sections"
+                                class="form-control"
+                                required>
+                            <option value="">-- Select Section --</option>
+                        </select>
+                        <span asp-validation-for="SectionId" class="text-red-600 text-sm"></span>
+                    </div>
+
+                    <!-- Students Selection -->
+                    <div class="form-group md:col-span-2">
+                        <label asp-for="SelectedStudentIds" class="form-label">
+                            Students <span class="text-red-500">*</span>
+                        </label>
+                        <div class="relative">
+                            <select asp-for="SelectedStudentIds"
+                                    asp-items="Model.Students"
+                                    multiple
+                                    size="8"
+                                    class="form-control"
+                                    required>
+                            </select>
+                            <div class="mt-2 text-sm text-gray-600">
+                                <i class="fas fa-info-circle mr-1" aria-hidden="true"></i>
+                                Hold Ctrl (Windows) or Cmd (Mac) to select multiple students.
+                                Only students not currently enrolled in any section are shown.
+                            </div>
+                        </div>
+                        <span asp-validation-for="SelectedStudentIds" class="text-red-600 text-sm"></span>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="flex justify-end space-x-3 mt-6 pt-6 border-t border-gray-200">
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="fas fa-times mr-2" aria-hidden="true"></i>
+                        Cancel
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save mr-2" aria-hidden="true"></i>
+                        Create Assignment
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        $(function () {
+            $('#studentSectionForm').submit(function () {
+                if (!$(this).valid()) return false;
+
+                // Show loading state
+                const submitBtn = $(this).find('button[type="submit"]');
+                const originalText = submitBtn.html();
+                submitBtn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin mr-2"></i>Creating...');
+
+                // Re-enable if validation fails
+                setTimeout(() => {
+                    if (!$(this).valid()) {
+                        submitBtn.prop('disabled', false).html(originalText);
+                    }
+                }, 100);
+            });
+
+            // Show validation summary only when it contains messages
+            function toggleValidationSummary() {
+                var $vs = $('#validationSummary');
+                if ($vs.text().trim().length > 0) {
+                    $vs.show();
+                } else {
+                    $vs.hide();
+                }
+            }
+
+            // Initial check (server-side errors) and after client validation attempts
+            toggleValidationSummary();
+            $('#studentSectionForm').on('submit invalid', function () {
+                // delay slightly to allow unobtrusive validation to populate summary
+                setTimeout(toggleValidationSummary, 50);
+            });
+        });
+    </script>
+}

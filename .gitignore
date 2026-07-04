@@ -1,0 +1,40 @@
+# Build
+bin/
+obj/
+
+# Visual Studio
+.vs/
+.vscode/
+
+# User files
+*.user
+*.suo
+
+# Node
+node_modules/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+appsettings.Development.json
+appsettings.json
+# Environment
+.env
+.env.*
+
+# Publish
+publish/
+
+# Rider
+.idea/
+
+# Local config
+.config/
+
+# ASP.NET User Secrets
+secrets.json

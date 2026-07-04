@@ -1,0 +1,166 @@
+@model IEnumerable<AttendanceManagementSystem.Models.Course>
+
+@{
+    ViewData["Title"] = "Courses";
+    var courses = Model?.ToList() ?? new List<AttendanceManagementSystem.Models.Course>();
+}
+
+<div class="space-y-6">
+    <!-- Page Header -->
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">
+                <i class="fas fa-book text-teal-600 mr-2" aria-hidden="true"></i>
+                Courses
+            </h1>
+            <p class="text-gray-600 mt-1">Manage all courses in the system</p>
+        </div>
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="fas fa-plus" aria-hidden="true"></i>
+            Add New Course
+        </a>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="card p-5 hover:shadow-lg transition-shadow">
+            <div class="flex items-center">
+                <div class="w-14 h-14 bg-linear-to-br from-teal-500 to-teal-600 rounded-xl flex items-center justify-center mr-4 shadow-lg shadow-teal-500/30"
+                    aria-hidden="true">
+                    <i class="fas fa-book text-white text-xl"></i>
+                </div>
+                <div>
+                    <p class="text-3xl font-bold text-gray-900">@courses.Count</p>
+                    <p class="text-sm text-gray-600 font-medium">Total Courses</p>
+                </div>
+            </div>
+        </div>
+        <div class="card p-5 hover:shadow-lg transition-shadow">
+            <div class="flex items-center">
+                <div class="w-14 h-14 bg-linear-to-br from-cyan-500 to-cyan-600 rounded-xl flex items-center justify-center mr-4 shadow-lg shadow-cyan-500/30"
+                    aria-hidden="true">
+                    <i class="fas fa-clock text-white text-xl"></i>
+                </div>
+                <div>
+                    <p class="text-3xl font-bold text-gray-900">@courses.Sum(c => c.CreditHours)</p>
+                    <p class="text-sm text-gray-600 font-medium">Total Credit Hours</p>
+                </div>
+            </div>
+        </div>
+        <div class="card p-5 hover:shadow-lg transition-shadow">
+            <div class="flex items-center">
+                <div class="w-14 h-14 bg-linear-to-br from-emerald-500 to-emerald-600 rounded-xl flex items-center justify-center mr-4 shadow-lg shadow-emerald-500/30"
+                    aria-hidden="true">
+                    <i class="fas fa-check-circle text-white text-xl"></i>
+                </div>
+                <div>
+                    <p class="text-3xl font-bold text-gray-900">@courses.Count</p>
+                    <p class="text-sm text-gray-600 font-medium">Available Courses</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Table -->
+    <div class="widget">
+        <div class="widget-header">
+            <h2 class="widget-title">
+                <i class="fas fa-list text-teal-600 mr-2"></i>
+                All Courses
+            </h2>
+            <div class="relative">
+                <input type="text" id="search-input" placeholder="Search courses..."
+                    class="form-control form-control-sm pl-10 w-64" aria-label="Search courses">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none" aria-hidden="true">
+                    <i class="fas fa-search text-gray-400"></i>
+                </div>
+            </div>
+        </div>
+        <div class="widget-body p-0">
+            @if (!courses.Any())
+            {
+                <div class="empty-state py-16">
+                    <div class="empty-state-icon" aria-hidden="true">
+                        <i class="fas fa-book-open text-teal-300"></i>
+                    </div>
+                    <h3 class="empty-state-title">No Courses Found</h3>
+                    <p class="empty-state-description">
+                        Get started by creating your first course.
+                    </p>
+                    <a asp-action="Create" class="btn btn-primary mt-4">
+                        <i class="fas fa-plus" aria-hidden="true"></i>
+                        Add First Course
+                    </a>
+                </div>
+            }
+            else
+            {
+                <div class="overflow-x-auto">
+                    <table class="data-table" id="courses-table" role="grid">
+                        <thead>
+                            <tr>
+                                <th scope="col">Course Code</th>
+                                <th scope="col">Course Name</th>
+                                <th scope="col" class="text-center">Credit Hours</th>
+                                <th scope="col">Description</th>
+                                <th scope="col">Created</th>
+                                <th scope="col" class="text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in courses)
+                            {
+                                <tr>
+                                    <td>
+                                        <span
+                                            class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-linear-to-r from-teal-100 to-emerald-100 text-teal-800 border border-teal-200">
+                                            @item.CourseCode
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="font-semibold text-gray-900">@item.CourseName</div>
+                                    </td>
+                                    <td class="text-center">
+                                        <span style="color: #FFFFFF !important; text-shadow: 0 1px 2px rgba(0,0,0,0.3);"
+                                            class="inline-flex items-center justify-center w-9 h-9 bg-linear-to-br from-cyan-500 to-cyan-600 rounded-full font-bold text-sm shadow-md">
+                                            @item.CreditHours
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <p class="text-sm text-gray-600 max-w-xs truncate">@(item.Description ?? "—")</p>
+                                    </td>
+                                    <td>
+                                        <div class="text-sm text-gray-500">@item.CreatedAt.ToString("MMM dd, yyyy")</div>
+                                    </td>
+                                    <td>
+                                        @await Html.PartialAsync("_ActionButtons", new ActionButtonsViewModel
+                                        {
+                                            Id = item.CourseId,
+                                                                DetailsAriaLabel = $"View details for {item.CourseName}",
+                                                                EditAriaLabel = $"Edit {item.CourseName}",
+                                                                DeleteAriaLabel = $"Delete {item.CourseName}"
+                                                                })
+                            </td>
+                        </tr>
+                                                }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('search-input')?.addEventListener('input', function (e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const rows = document.querySelectorAll('#courses-table tbody tr');
+
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(searchTerm) ? '' : 'none';
+            });
+        });
+    </script>
+}

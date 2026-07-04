@@ -1,0 +1,47 @@
+@model AttendanceManagementSystem.Models.ActionButtonsViewModel
+
+@{
+    var detailsLabel = string.IsNullOrWhiteSpace(Model.DetailsAriaLabel)
+        ? "View details"
+        : Model.DetailsAriaLabel;
+
+    var editLabel = string.IsNullOrWhiteSpace(Model.EditAriaLabel)
+        ? "Edit item"
+        : Model.EditAriaLabel;
+
+    var deleteLabel = string.IsNullOrWhiteSpace(Model.DeleteAriaLabel)
+        ? "Delete item"
+        : Model.DeleteAriaLabel;
+}
+
+<div class="table-actions action-buttons">
+    <a asp-action="Details"
+       asp-route-id="@Model.Id"
+       class="btn-icon-action view"
+       aria-label="@detailsLabel"
+       title="@detailsLabel">
+        <i class="fas fa-eye" aria-hidden="true"></i>
+    </a>
+
+    @if (Model.ShowEdit)
+    {
+        <a asp-action="Edit"
+           asp-route-id="@Model.Id"
+           class="btn-icon-action edit"
+           aria-label="@editLabel"
+           title="@editLabel">
+            <i class="fas fa-edit" aria-hidden="true"></i>
+        </a>
+    }
+
+    @if (Model.ShowDelete)
+    {
+        <a asp-action="Delete"
+           asp-route-id="@Model.Id"
+           class="btn-icon-action delete"
+           aria-label="@deleteLabel"
+           title="@deleteLabel">
+            <i class="fas fa-trash" aria-hidden="true"></i>
+        </a>
+    }
+</div>

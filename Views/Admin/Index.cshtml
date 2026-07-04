@@ -1,0 +1,349 @@
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    var currentDate = DateTime.Now.ToString("dddd, MMMM dd, yyyy");
+    var userName = ViewBag.UserName as string ?? "Administrator";
+}
+
+<style>
+    /* Reduce top margin for dashboard content */
+    .dashboard-content {
+        padding-top: 1rem !important;
+    }
+    
+    /* Admin Welcome Card - Matching Teacher Style */
+    .admin-welcome-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #6B8DD6 100%);
+        border-radius: 20px;
+        padding: 1.5rem 2rem;
+        margin-bottom: 1.5rem;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3);
+    }
+    
+    .admin-welcome-card::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -20%;
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+        border-radius: 50%;
+    }
+    
+    .admin-welcome-card::after {
+        content: '';
+        position: absolute;
+        bottom: -30%;
+        left: -10%;
+        width: 300px;
+        height: 300px;
+        background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+        border-radius: 50%;
+    }
+    
+    .admin-welcome-card .welcome-content {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+    }
+    
+    .admin-welcome-card .welcome-text h2 {
+        color: #ffffff;
+        font-size: 1.75rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .admin-welcome-card .welcome-text p {
+        color: rgba(255,255,255,0.9);
+        font-size: 1rem;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    .admin-welcome-card .welcome-text p i {
+        color: rgba(255,255,255,0.8);
+    }
+    
+    .admin-welcome-card .welcome-actions {
+        display: flex;
+        gap: 0.75rem;
+    }
+    
+    .admin-welcome-card .welcome-actions .btn {
+        padding: 0.625rem 1.25rem;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 0.875rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.2s ease;
+        border: none;
+    }
+    
+    .admin-welcome-card .welcome-actions .btn-primary {
+        background: rgba(255,255,255,0.2);
+        color: white;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255,255,255,0.3);
+    }
+    
+    .admin-welcome-card .welcome-actions .btn-primary:hover {
+        background: rgba(255,255,255,0.3);
+        transform: translateY(-2px);
+    }
+    
+    .admin-welcome-card .welcome-actions .btn-secondary {
+        background: rgba(255,255,255,0.1);
+        color: white;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255,255,255,0.2);
+    }
+    
+    .admin-welcome-card .welcome-actions .btn-secondary:hover {
+        background: rgba(255,255,255,0.2);
+        transform: translateY(-2px);
+    }
+    
+    /* Dark Mode Styles */
+    .dark-mode .admin-welcome-card {
+        background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #6366f1 100%);
+        box-shadow: 0 10px 40px rgba(79, 70, 229, 0.3);
+    }
+    
+    /* Dark Mode for System Overview & User Distribution */
+    .dark-mode .card {
+        background: linear-gradient(145deg, #1e293b, #1a2435) !important;
+        border-color: #334155 !important;
+    }
+    
+    .dark-mode .card .card-header {
+        background: linear-gradient(135deg, #1e293b 0%, #162033 100%) !important;
+        border-color: #334155 !important;
+    }
+    
+    .dark-mode .card .card-header h3 {
+        color: #f1f5f9 !important;
+    }
+    
+    .dark-mode .overview-card-light {
+        background: linear-gradient(145deg, #1e293b, #1a2435) !important;
+        border-color: #334155 !important;
+    }
+    
+    .dark-mode .overview-card-light .label-text {
+        color: #94a3b8 !important;
+    }
+    
+    .dark-mode .overview-card-light .value-text {
+        color: #f1f5f9 !important;
+    }
+    
+    .dark-mode .overview-card-light .desc-text {
+        color: #64748b !important;
+    }
+    
+    @@media (max-width: 768px) {
+        .admin-welcome-card .welcome-content {
+            flex-direction: column;
+            text-align: center;
+        }
+        
+        .admin-welcome-card .welcome-actions {
+            width: 100%;
+            justify-content: center;
+        }
+        
+        .admin-welcome-card {
+            padding: 1.5rem;
+        }
+    }
+</style>
+
+<!-- Dashboard Content -->
+<div class="dashboard-loader" role="progressbar" aria-label="Loading content"></div>
+
+<div class="dashboard-content" id="dashboard-content-area">
+                <!-- Enhanced Welcome Card - Matching Teacher Style -->
+                <div class="admin-welcome-card">
+                    <div class="welcome-content">
+                        <div class="welcome-text">
+                            <h2>Welcome back, @userName! </h2>
+                            <p><i class="fas fa-calendar-alt"></i> @currentDate</p>
+                        </div>
+                        <div class="welcome-actions">
+                            <button class="btn btn-primary" onclick="DashboardApp.navigateTo('users-create', '/User/Create')">
+                                <i class="fas fa-user-plus"></i> Add User
+                            </button>
+                            <button class="btn btn-secondary" onclick="DashboardApp.navigateTo('courses-create', '/Course/Create')">
+                                <i class="fas fa-plus"></i> Add Course
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Statistics Grid -->
+                <div class="stats-grid">
+                    <!-- Total Users -->
+                    <div class="stat-card primary">
+                        <div class="stat-header">
+                            <div class="stat-icon primary">
+                                <i class="fas fa-users"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">@(ViewBag.TotalUsers ?? 0)</div>
+                        <div class="stat-label">Total Users</div>
+                        <a class="stat-action" data-page="users" data-url="/User/Index">
+                            View all users <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    
+                    <!-- Total Courses -->
+                    <div class="stat-card secondary">
+                        <div class="stat-header">
+                            <div class="stat-icon secondary">
+                                <i class="fas fa-book"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">@(ViewBag.TotalCourses ?? 0)</div>
+                        <div class="stat-label">Active Courses</div>
+                        <a class="stat-action" data-page="courses" data-url="/Course/Index">
+                            View all courses <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    
+                    <!-- Total Students -->
+                    <div class="stat-card success">
+                        <div class="stat-header">
+                            <div class="stat-icon success">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">@(ViewBag.TotalStudents ?? 0)</div>
+                        <div class="stat-label">Enrolled Students</div>
+                        <a class="stat-action" data-page="users" data-url="/User/Index?role=Student">
+                            View students <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    
+                    <!-- Total Teachers -->
+                    <div class="stat-card warning">
+                        <div class="stat-header">
+                            <div class="stat-icon warning">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">@(ViewBag.TotalTeachers ?? 0)</div>
+                        <div class="stat-label">Faculty Members</div>
+                        <a class="stat-action" data-page="users" data-url="/User/Index?role=Teacher">
+                            View teachers <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Secondary Stats Row -->
+                <div class="stats-grid" style="margin-top: -1rem;">
+                    <!-- Batches -->
+                    <div class="stat-card info">
+                        <div class="stat-header">
+                            <div class="stat-icon info">
+                                <i class="fas fa-layer-group"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">@(ViewBag.TotalBatches ?? 0)</div>
+                        <div class="stat-label">Active Batches</div>
+                        <a class="stat-action" data-page="batches" data-url="/Batches/Index">
+                            Manage batches <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    
+                    <!-- Sections -->
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon" style="background: var(--gray-100); color: var(--gray-600);">
+                                <i class="fas fa-th"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">@(ViewBag.TotalSections ?? 0)</div>
+                        <div class="stat-label">Total Sections</div>
+                        <a class="stat-action" data-page="sections" data-url="/Section/Index">
+                            Manage sections <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Actions -->
+                <div class="card" style="margin-top: var(--space-8);">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-bolt"></i>
+                            Quick Actions
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="quick-actions">
+                            <div class="quick-action-card" data-page="users-create" data-url="/User/Create">
+                                <div class="quick-action-icon" style="background: var(--primary-100); color: var(--primary-600);">
+                                    <i class="fas fa-user-plus"></i>
+                                </div>
+                                <div class="quick-action-title">Add User</div>
+                                <div class="quick-action-desc">Create new student or teacher</div>
+                            </div>
+                            
+                            <div class="quick-action-card" data-page="courses-create" data-url="/Course/Create">
+                                <div class="quick-action-icon" style="background: var(--secondary-100); color: var(--secondary-600);">
+                                    <i class="fas fa-book-medical"></i>
+                                </div>
+                                <div class="quick-action-title">Add Course</div>
+                                <div class="quick-action-desc">Create a new course</div>
+                            </div>
+                            
+                            <div class="quick-action-card" data-page="batches-create" data-url="/Batches/Create">
+                                <div class="quick-action-icon" style="background: var(--success-100); color: var(--success-600);">
+                                    <i class="fas fa-plus-circle"></i>
+                                </div>
+                                <div class="quick-action-title">New Batch</div>
+                                <div class="quick-action-desc">Create a new batch</div>
+                            </div>
+                            
+                            <div class="quick-action-card" data-page="sections-create" data-url="/Section/Create">
+                                <div class="quick-action-icon" style="background: var(--warning-100); color: var(--warning-600);">
+                                    <i class="fas fa-th-large"></i>
+                                </div>
+                                <div class="quick-action-title">New Section</div>
+                                <div class="quick-action-desc">Add a new section</div>
+                            </div>
+                            
+                            <div class="quick-action-card" data-page="timetable" data-url="/Timetable/Create">
+                                <div class="quick-action-icon" style="background: var(--info-100); color: var(--info-600);">
+                                    <i class="fas fa-calendar-plus"></i>
+                                </div>
+                                <div class="quick-action-title">Schedule Class</div>
+                                <div class="quick-action-desc">Add to timetable</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </div>
+
+        <!-- Admin Dashboard SPA Controller -->
+        <script src="~/js/dashboard.js" asp-append-version="true"></script>
+
+        <script>
+            // Optional: hook up refresh button in the topbar if present
+            document.addEventListener('click', function (e) {
+                if (e.target.closest('[data-refresh]')) {
+                    location.reload();
+                }
+            });
+        </script>

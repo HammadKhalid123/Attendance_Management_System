@@ -1,0 +1,121 @@
+@{
+    ViewData["Title"] = "Import Teachers";
+}
+
+<div class="max-w-2xl mx-auto space-y-6">
+    <!-- Page Header -->
+    <div class="flex items-center gap-4">
+        <a asp-action="Index" class="btn btn-secondary" aria-label="Back to users">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+        </a>
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">
+                <i class="fas fa-file-import text-amber-600 mr-2" aria-hidden="true"></i>
+                Import Teachers
+            </h1>
+            <p class="text-gray-600">Bulk import teachers from Excel or CSV file</p>
+        </div>
+    </div>
+
+    <!-- Instructions Card -->
+    <div class="card p-5" style="background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border-color: #fcd34d;">
+        <div class="flex items-start gap-3">
+            <div class="w-10 h-10 bg-amber-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                <i class="fas fa-info-circle text-amber-600" aria-hidden="true"></i>
+            </div>
+            <div>
+                <h3 class="font-semibold text-amber-800 mb-1">File Requirements</h3>
+                <p class="text-sm text-amber-700">
+                    Upload an Excel (.xlsx/.xls) or CSV file with the required column: <strong>Email</strong>.
+                </p>
+                <p class="text-sm text-amber-600 mt-2">
+                    Optional columns: FirstName, LastName, Phone, Password
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Import Form Card -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">
+                <i class="fas fa-upload text-amber-600" aria-hidden="true"></i>
+                Upload File
+            </h2>
+        </div>
+        <div class="card-body">
+            @if (ViewBag.Imported != null)
+            {
+                <div class="alert alert-success mb-6">
+                    <i class="fas fa-check-circle" aria-hidden="true"></i>
+                    <div>
+                        <strong>Import Successful!</strong>
+                        <p>@ViewBag.Imported</p>
+                    </div>
+                </div>
+            }
+
+            @if (ViewBag.Errors != null && ((List<string>)ViewBag.Errors).Any())
+            {
+                <div class="alert alert-danger mb-6">
+                    <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
+                    <div>
+                        <strong>Import Errors</strong>
+                        <ul class="text-sm mt-2 space-y-1">
+                            @foreach (var e in (List<string>)ViewBag.Errors)
+                            {
+                                <li>• @e</li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            }
+
+            <form asp-action="ImportTeachers" method="post" enctype="multipart/form-data" class="space-y-6" data-ajax="true">
+                @Html.AntiForgeryToken()
+                
+                <!-- File Upload Area -->
+                <div class="form-group">
+                    <label class="form-label">Select File</label>
+                    <div class="file-upload-area" style="border-color: #fbbf24;" onclick="document.getElementById('file-input').click()">
+                        <div class="file-upload-icon" style="background: #fef3c7; color: #d97706;">
+                            <i class="fas fa-cloud-upload-alt" aria-hidden="true"></i>
+                        </div>
+                        <p class="text-sm font-semibold text-gray-700">Click to upload or drag and drop</p>
+                        <p class="text-xs text-gray-500 mt-1">Excel or CSV files (.xlsx, .xls, .csv)</p>
+                        <p id="file-name" class="text-sm text-amber-600 font-medium mt-2 hidden"></p>
+                    </div>
+                    <input type="file" 
+                           id="file-input"
+                           name="file" 
+                           accept=".xlsx,.xls,.csv" 
+                           required
+                           class="hidden"
+                           onchange="showFileName(this)">
+                </div>
+
+                <!-- Actions -->
+                <div class="flex justify-end gap-3 pt-4 border-t border-gray-200">
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="fas fa-times" aria-hidden="true"></i>
+                        Cancel
+                    </a>
+                    <button type="submit" class="btn btn-primary" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
+                        <i class="fas fa-file-import" aria-hidden="true"></i>
+                        Import Teachers
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+function showFileName(input) {
+    const fileNameEl = document.getElementById('file-name');
+    if (input.files && input.files[0]) {
+        fileNameEl.textContent = input.files[0].name;
+        fileNameEl.classList.remove('hidden');
+    }
+}
+</script>

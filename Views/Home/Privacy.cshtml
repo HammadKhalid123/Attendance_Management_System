@@ -1,0 +1,118 @@
+﻿@{
+    ViewData["Title"] = "Privacy Policy";
+}
+
+<div class="space-y-6">
+    <!-- Page Header -->
+    <div class="flex items-center gap-4 mb-8">
+        <a asp-action="Index" class="btn btn-secondary" aria-label="Back to home">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+        </a>
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">@ViewData["Title"]</h1>
+            <p class="text-gray-600">Last updated: December 2025</p>
+        </div>
+    </div>
+
+    <!-- Privacy Content Card -->
+    <div class="widget">
+        <div class="widget-header">
+            <h2 class="widget-title">
+                <i class="fas fa-shield-alt text-teal-600" aria-hidden="true"></i>
+                Your Privacy Matters
+            </h2>
+        </div>
+        <div class="widget-body prose max-w-none">
+            <section class="mb-8">
+                <h3 class="text-lg font-semibold text-gray-900 mb-3 flex items-center gap-2">
+                    <i class="fas fa-info-circle text-teal-500" aria-hidden="true"></i>
+                    Introduction
+                </h3>
+                <p class="text-gray-600 leading-relaxed">
+                    The Attendance Management System is committed to protecting your privacy. This policy outlines how we collect, use, and safeguard your personal information.
+                </p>
+            </section>
+
+            <section class="mb-8">
+                <h3 class="text-lg font-semibold text-gray-900 mb-3 flex items-center gap-2">
+                    <i class="fas fa-database text-teal-500" aria-hidden="true"></i>
+                    Information We Collect
+                </h3>
+                <ul class="text-gray-600 space-y-2 ml-6">
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-check text-emerald-500 mt-1 flex-shrink-0" aria-hidden="true"></i>
+                        <span><strong>Personal Information:</strong> Name, email address, and role (Student/Teacher/Admin)</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-check text-emerald-500 mt-1 flex-shrink-0" aria-hidden="true"></i>
+                        <span><strong>Academic Data:</strong> Course enrollments, section assignments, and batch information</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-check text-emerald-500 mt-1 flex-shrink-0" aria-hidden="true"></i>
+                        <span><strong>Attendance Records:</strong> Date, time, and status of attendance for academic purposes</span>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="mb-8">
+                <h3 class="text-lg font-semibold text-gray-900 mb-3 flex items-center gap-2">
+                    <i class="fas fa-lock text-teal-500" aria-hidden="true"></i>
+                    How We Protect Your Data
+                </h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="card p-4 bg-teal-50 border-teal-200">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-teal-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-key text-teal-600" aria-hidden="true"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium text-teal-900">Encrypted Storage</p>
+                                <p class="text-sm text-teal-700">All data is encrypted at rest</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card p-4 bg-emerald-50 border-emerald-200">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-user-shield text-emerald-600" aria-hidden="true"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium text-emerald-900">Role-Based Access</p>
+                                <p class="text-sm text-emerald-700">Strict permission controls</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-8">
+                <h3 class="text-lg font-semibold text-gray-900 mb-3 flex items-center gap-2">
+                    <i class="fas fa-user-check text-teal-500" aria-hidden="true"></i>
+                    Your Rights
+                </h3>
+                <p class="text-gray-600 leading-relaxed mb-4">
+                    You have the right to access, correct, or request deletion of your personal data. Contact your administrator for any privacy-related requests.
+                </p>
+            </section>
+
+            <section>
+                <h3 class="text-lg font-semibold text-gray-900 mb-3 flex items-center gap-2">
+                    <i class="fas fa-envelope text-teal-500" aria-hidden="true"></i>
+                    Contact Us
+                </h3>
+                <p class="text-gray-600 leading-relaxed">
+                    If you have any questions about this Privacy Policy, please contact the system administrator or email us at 
+                    <a href="mailto:support@attendance.edu" class="text-teal-600 hover:underline font-medium">support@attendance.edu</a>.
+                </p>
+            </section>
+        </div>
+    </div>
+
+    <!-- Back to Home -->
+    <div class="text-center">
+        <a asp-action="Index" class="btn btn-primary">
+            <i class="fas fa-home" aria-hidden="true"></i>
+            Back to Home
+        </a>
+    </div>
+</div>

@@ -1,0 +1,296 @@
+@model IEnumerable<AttendanceManagementSystem.Models.User>
+
+@{
+    ViewData["Title"] = "Users";
+    var users = Model?.ToList() ?? new List<AttendanceManagementSystem.Models.User>();
+    var students = users.Count(u => u.Role?.RoleName == "Student");
+    var teachers = users.Count(u => u.Role?.RoleName == "Teacher");
+    var admins = users.Count(u => u.Role?.RoleName == "Admin");
+}
+
+<div class="space-y-6">
+    <!-- Page Header -->
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">
+                <i class="fas fa-users text-teal-600 mr-2" aria-hidden="true"></i>
+                Users Management
+            </h1>
+            <p class="text-gray-600 mt-1">Manage all users in the system</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+            <a asp-action="Create" class="btn btn-primary">
+                <i class="fas fa-user-plus" aria-hidden="true"></i>
+                Add User
+            </a>
+            <a asp-action="ImportStudents" class="btn btn-secondary">
+                <i class="fas fa-file-import" aria-hidden="true"></i>
+                Import Students
+            </a>
+            <a asp-action="ImportTeachers" class="btn btn-secondary">
+                <i class="fas fa-file-import" aria-hidden="true"></i>
+                Import Teachers
+            </a>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div class="card p-5 hover:shadow-lg transition-shadow">
+            <div class="flex items-center">
+                <div class="w-14 h-14 bg-linear-to-br from-teal-500 to-teal-600 rounded-xl flex items-center justify-center mr-4 shadow-lg shadow-teal-500/30" aria-hidden="true">
+                    <i class="fas fa-users text-white text-xl"></i>
+                </div>
+                <div>
+                    <p class="text-3xl font-bold text-gray-900">@users.Count</p>
+                    <p class="text-sm text-gray-600 font-medium">Total Users</p>
+                </div>
+            </div>
+        </div>
+        <div class="card p-5 hover:shadow-lg transition-shadow">
+            <div class="flex items-center">
+                <div class="w-14 h-14 bg-linear-to-br from-emerald-500 to-emerald-600 rounded-xl flex items-center justify-center mr-4 shadow-lg shadow-emerald-500/30" aria-hidden="true">
+                    <i class="fas fa-user-graduate text-white text-xl"></i>
+                </div>
+                <div>
+                    <p class="text-3xl font-bold text-gray-900">@students</p>
+                    <p class="text-sm text-gray-600 font-medium">Students</p>
+                </div>
+            </div>
+        </div>
+        <div class="card p-5 hover:shadow-lg transition-shadow">
+            <div class="flex items-center">
+                <div class="w-14 h-14 bg-linear-to-br from-amber-500 to-amber-600 rounded-xl flex items-center justify-center mr-4 shadow-lg shadow-amber-500/30" aria-hidden="true">
+                    <i class="fas fa-chalkboard-teacher text-white text-xl"></i>
+                </div>
+                <div>
+                    <p class="text-3xl font-bold text-gray-900">@teachers</p>
+                    <p class="text-sm text-gray-600 font-medium">Teachers</p>
+                </div>
+            </div>
+        </div>
+        <div class="card p-5 hover:shadow-lg transition-shadow">
+            <div class="flex items-center">
+                <div class="w-14 h-14 bg-linear-to-br from-cyan-500 to-cyan-600 rounded-xl flex items-center justify-center mr-4 shadow-lg shadow-cyan-500/30" aria-hidden="true">
+                    <i class="fas fa-user-shield text-white text-xl"></i>
+                </div>
+                <div>
+                    <p class="text-3xl font-bold text-gray-900">@admins</p>
+                    <p class="text-sm text-gray-600 font-medium">Admins</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Table -->
+    <div class="widget">
+        <div class="widget-header" style="display: flex; flex-direction: row; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <h2 class="widget-title">
+                <i class="fas fa-list text-teal-600 mr-2"></i>
+                All Users
+            </h2>
+            <div style="display: flex; flex-direction: row; align-items: center; gap: 0.5rem; flex-wrap: nowrap;">
+                <select id="role-filter" class="form-control form-control-sm form-select" style="min-width: 140px; width: auto;" aria-label="Filter by role">
+                    <option value="">All Roles</option>
+                    <option value="Student">Students</option>
+                    <option value="Teacher">Teachers</option>
+                    <option value="Admin">Admins</option>
+                </select>
+                <div class="relative" style="min-width: 220px; width: 220px;">
+                    <input type="text" 
+                           id="search-input"
+                           placeholder="Search users..." 
+                           class="form-control form-control-sm"
+                           style="width: 100%; padding-left: 2.5rem;"
+                           aria-label="Search users">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none" aria-hidden="true">
+                        <i class="fas fa-search text-gray-400"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="widget-body p-0">
+            @if (!users.Any())
+            {
+                <div class="empty-state py-12">
+                    <div class="empty-state-icon" aria-hidden="true">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h3 class="empty-state-title">No Users Found</h3>
+                    <p class="empty-state-description">
+                        Get started by creating your first user.
+                    </p>
+                    <a asp-action="Create" class="btn btn-primary mt-4">
+                        <i class="fas fa-plus" aria-hidden="true"></i>
+                        Add First User
+                    </a>
+                </div>
+            }
+            else
+            {
+                <div class="overflow-x-auto">
+                    <table class="data-table" id="users-table" role="grid">
+                        <thead>
+                            <tr>
+                                <th scope="col">User</th>
+                                <th scope="col">Email</th>
+                                <th scope="col">Phone</th>
+                                <th scope="col">Role</th>
+                                <th scope="col" class="text-center">Status</th>
+                                <th scope="col">Created</th>
+                                <th scope="col" class="text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in users)
+                            {
+                                var roleName = item.Role?.RoleName ?? "Unknown";
+                                var roleColor = roleName == "Admin" ? "purple" : roleName == "Teacher" ? "yellow" : "green";
+                                
+                                <tr data-role="@roleName">
+                                    <td>
+                                        <div class="flex items-center">
+                                            <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center mr-3" aria-hidden="true">
+                                                <i class="fas fa-user text-gray-500"></i>
+                                            </div>
+                                            <div>
+                                                <div class="font-medium text-gray-900">@item.FirstName @item.LastName</div>
+                                                <div class="text-xs text-gray-500">ID: @item.UserId</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <a href="mailto:@item.Email" class="text-blue-600 hover:text-blue-800">@item.Email</a>
+                                    </td>
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(item.Phone))
+                                        {
+                                            <span class="text-gray-600">@item.Phone</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-gray-400">—</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-@(roleColor)-100 text-@(roleColor)-800">
+                                            @if (roleName == "Admin") { <i class="fas fa-user-shield mr-1" aria-hidden="true"></i> }
+                                            else if (roleName == "Teacher") { <i class="fas fa-chalkboard-teacher mr-1" aria-hidden="true"></i> }
+                                            else { <i class="fas fa-user-graduate mr-1" aria-hidden="true"></i> }
+                                            @roleName
+                                        </span>
+                                    </td>
+                                    <td class="text-center">
+                                        @if (item.IsActive)
+                                        {
+                                            <span class="status-badge status-present">Active</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="status-badge status-absent">Inactive</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <div class="text-sm text-gray-500">@item.CreatedAt.ToString("MMM dd, yyyy")</div>
+                                    </td>
+                                    <td>
+                                        @await Html.PartialAsync("_ActionButtons", new ActionButtonsViewModel
+                                        {
+                                            Id = item.UserId,
+                                            DetailsAriaLabel = $"View details for {item.FirstName} {item.LastName}",
+                                            EditAriaLabel = $"Edit {item.FirstName} {item.LastName}",
+                                            DeleteAriaLabel = $"Delete {item.FirstName} {item.LastName}"
+                                        })
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('search-input');
+            const roleFilter = document.getElementById('role-filter');
+            const table = document.getElementById('users-table');
+            
+            if (!table) {
+                console.log('Table not found');
+                return;
+            }
+            
+            console.log('User filter initialized');
+            
+            function filterTable() {
+                const searchTerm = (searchInput?.value || '').toLowerCase().trim();
+                const selectedRole = (roleFilter?.value || '').trim();
+                const rows = table.querySelectorAll('tbody tr');
+                let visibleCount = 0;
+                
+                console.log('Filtering - Search:', searchTerm, 'Role:', selectedRole);
+                
+                rows.forEach(row => {
+                    // Skip the no-results message row
+                    if (row.id === 'no-results-message') {
+                        return;
+                    }
+                    
+                    const role = (row.getAttribute('data-role') || '').trim();
+                    const rowText = row.textContent.toLowerCase();
+                    
+                    // Check if row matches role filter
+                    const matchesRole = !selectedRole || role === selectedRole;
+                    
+                    // Check if row matches search term
+                    const matchesSearch = !searchTerm || rowText.includes(searchTerm);
+                    
+                    // Show or hide row based on both filters
+                    if (matchesRole && matchesSearch) {
+                        row.style.display = '';
+                        visibleCount++;
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+                
+                console.log('Visible rows:', visibleCount);
+                
+                // Show/hide empty message if no results
+                const tbody = table.querySelector('tbody');
+                if (tbody) {
+                    let noResultsRow = document.getElementById('no-results-message');
+                    
+                    if (visibleCount === 0) {
+                        if (!noResultsRow) {
+                            noResultsRow = document.createElement('tr');
+                            noResultsRow.id = 'no-results-message';
+                            noResultsRow.innerHTML = '<td colspan="7" class="text-center py-8 text-gray-500">No users found matching your filters</td>';
+                            tbody.appendChild(noResultsRow);
+                        }
+                        noResultsRow.style.display = '';
+                    } else {
+                        if (noResultsRow) {
+                            noResultsRow.style.display = 'none';
+                        }
+                    }
+                }
+            }
+            
+            // Attach event listeners
+            if (searchInput) {
+                searchInput.addEventListener('input', filterTable);
+                console.log('Search input listener attached');
+            }
+            
+            if (roleFilter) {
+                roleFilter.addEventListener('change', filterTable);
+                console.log('Role filter listener attached');
+            }
+        });
+    </script>
+}

@@ -1,0 +1,154 @@
+@model AttendanceManagementSystem.Models.Attendance
+
+@{
+    ViewData["Title"] = "Attendance Details";
+}
+
+<div class="max-w-2xl mx-auto space-y-6">
+    <!-- Page Header -->
+    <div class="flex items-center gap-4">
+        <a asp-action="Index" class="btn btn-secondary" aria-label="Back to attendance">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+        </a>
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">Attendance Details</h1>
+            <p class="text-gray-600">View attendance record information</p>
+        </div>
+    </div>
+
+    <!-- Details Card -->
+    <div class="card">
+        <div class="card-header flex items-center justify-between">
+            <h2 class="text-lg font-semibold text-gray-900">
+                <i class="fas fa-clipboard-check text-indigo-600 mr-2" aria-hidden="true"></i>
+                Attendance Record
+            </h2>
+            @if (Model.Status == "Present")
+            {
+                <span class="status-badge status-present">Present</span>
+            }
+            else if (Model.Status == "Absent")
+            {
+                <span class="status-badge status-absent">Absent</span>
+            }
+            else if (Model.Status == "Late")
+            {
+                <span class="status-badge status-late">Late</span>
+            }
+            else
+            {
+                <span class="status-badge status-leave">@Model.Status</span>
+            }
+        </div>
+        <div class="card-body">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Status -->
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                        <i class="fas fa-check-circle text-indigo-600"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Status</p>
+                        <p class="font-medium text-gray-900">@Model.Status</p>
+                    </div>
+                </div>
+
+                <!-- Marked At -->
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                        <i class="fas fa-clock text-blue-600"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Marked At</p>
+                        <p class="font-medium text-gray-900">@((Model.MarkedAt as DateTime?)?.ToString("MMM dd, yyyy hh:mm tt") ?? "N/A")</p>
+                    </div>
+                </div>
+
+                <!-- Is Locked -->
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                        <i class="fas fa-lock text-orange-600"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Locked Status</p>
+                        <p class="font-medium text-gray-900">
+                            @if (Model.IsLocked)
+                            {
+                                <span class="text-orange-600"><i class="fas fa-lock mr-1"></i>Locked</span>
+                            }
+                            else
+                            {
+                                <span class="text-green-600"><i class="fas fa-lock-open mr-1"></i>Unlocked</span>
+                            }
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Unlock Reason -->
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                        <i class="fas fa-comment-alt text-purple-600"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Unlock Reason</p>
+                        <p class="font-medium text-gray-900">@(Model.UnlockReason ?? "N/A")</p>
+                    </div>
+                </div>
+
+                <!-- Lecture Session -->
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 bg-cyan-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                        <i class="fas fa-chalkboard-teacher text-cyan-600"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Lecture Session</p>
+                        <p class="font-medium text-gray-900">@(Model.LectureSession?.LectureSessionId.ToString() ?? "N/A")</p>
+                    </div>
+                </div>
+
+                <!-- Marked By Teacher -->
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 bg-teal-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                        <i class="fas fa-user-tie text-teal-600"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Marked By Teacher</p>
+                        <p class="font-medium text-gray-900">@(Model.MarkedByTeacher != null ? $"{Model.MarkedByTeacher.FirstName} {Model.MarkedByTeacher.LastName}" : "N/A")</p>
+                    </div>
+                </div>
+
+                <!-- Student Section -->
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                        <i class="fas fa-user-graduate text-emerald-600"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Student Section</p>
+                        <p class="font-medium text-gray-900">@(Model.StudentSection?.StudentSectionId.ToString() ?? "N/A")</p>
+                    </div>
+                </div>
+
+                <!-- Unlocked By Admin -->
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 bg-rose-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                        <i class="fas fa-user-shield text-rose-600"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Unlocked By Admin</p>
+                        <p class="font-medium text-gray-900">@(Model.UnlockedByAdmin != null ? $"{Model.UnlockedByAdmin.FirstName} {Model.UnlockedByAdmin.LastName}" : "N/A")</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="flex gap-3">
+        <a asp-action="Edit" asp-route-id="@Model.AttendanceId" class="btn btn-primary">
+            <i class="fas fa-edit mr-2" aria-hidden="true"></i>Edit
+        </a>
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="fas fa-list mr-2" aria-hidden="true"></i>Back to List
+        </a>
+    </div>
+</div>

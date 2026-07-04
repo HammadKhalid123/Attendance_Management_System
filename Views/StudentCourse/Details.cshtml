@@ -1,0 +1,211 @@
+@model AttendanceManagementSystem.Models.StudentCourse
+
+@{
+    ViewData["Title"] = "Student Course Details";
+}
+
+<div class="max-w-3xl mx-auto space-y-6">
+    <!-- Page Header -->
+    <div class="flex items-center gap-4">
+        <a asp-action="Index" class="btn btn-secondary" aria-label="Back to student courses">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+        </a>
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">Student-Course Details</h1>
+            <p class="text-gray-600">View enrollment information</p>
+        </div>
+    </div>
+
+    <!-- Details Card -->
+    <div class="card">
+        <div class="card-header flex items-center justify-between">
+            <h2 class="text-lg font-semibold text-gray-900">
+                <i class="fas fa-user-graduate text-emerald-600 mr-2" aria-hidden="true"></i>
+                Enrollment Information
+            </h2>
+            @if (Model.Status == "Active" || Model.Status == "Enrolled")
+            {
+                <span class="status-badge status-present">@Model.Status</span>
+            }
+            else
+            {
+                <span class="status-badge status-absent">@Model.Status</span>
+            }
+        </div>
+        <div class="card-body space-y-6">
+            <!-- Student Information -->
+            <div>
+                <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-3">
+                    <i class="fas fa-user text-emerald-500 mr-2"></i>Student Information
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                            <i class="fas fa-user text-emerald-600"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Student Name</p>
+                            <p class="font-medium text-gray-900">@($"{Model.Student.FirstName} {Model.Student.LastName}")</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                            <i class="fas fa-envelope text-blue-600"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Email</p>
+                            <p class="font-medium text-gray-900">@Model.Student.Email</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                            <i class="fas fa-phone text-purple-600"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Phone</p>
+                            <p class="font-medium text-gray-900">@(Model.Student.Phone ?? "N/A")</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="border-gray-200">
+
+            <!-- Course Information -->
+            <div>
+                <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-3">
+                    <i class="fas fa-book text-purple-500 mr-2"></i>Course Information
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                            <i class="fas fa-book text-purple-600"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Course Name</p>
+                            <p class="font-medium text-gray-900">@Model.Course.CourseName</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                            <i class="fas fa-code text-indigo-600"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Course Code</p>
+                            <p class="font-medium text-gray-900">@Model.Course.CourseCode</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 bg-amber-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                            <i class="fas fa-clock text-amber-600"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Credit Hours</p>
+                            <p class="font-medium text-gray-900">@Model.Course.CreditHours</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="border-gray-200">
+
+            <!-- Section & Batch Information -->
+            <div>
+                <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-3">
+                    <i class="fas fa-th-large text-teal-500 mr-2"></i>Section & Batch
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 bg-teal-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                            <i class="fas fa-th-large text-teal-600"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Section</p>
+                            <p class="font-medium text-gray-900">@Model.Section.SectionName</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 bg-cyan-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                            <i class="fas fa-layer-group text-cyan-600"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Batch</p>
+                            <p class="font-medium text-gray-900">@Model.Section.Batch.BatchName</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="border-gray-200">
+
+            <!-- Enrollment Information -->
+            <div>
+                <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-3">
+                    <i class="fas fa-clipboard-list text-indigo-500 mr-2"></i>Enrollment Details
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                            <i class="fas fa-toggle-on text-indigo-600"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Status</p>
+                            <p class="font-medium text-gray-900">@Model.Status</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                            <i class="fas fa-calendar-alt text-blue-600"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Enrolled At</p>
+                            <p class="font-medium text-gray-900">@Model.EnrolledAt.ToString("MMM dd, yyyy hh:mm tt")</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 bg-rose-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                            <i class="fas fa-chalkboard-teacher text-rose-600"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Teacher</p>
+                            <p class="font-medium text-gray-900">@ViewBag.TeacherName</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            @if (Model.Student.StudentCourses.Any(sc => sc.StudentCourseId != Model.StudentCourseId))
+            {
+                <hr class="border-gray-200">
+                
+                <!-- Other Courses -->
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-3">
+                        <i class="fas fa-books text-orange-500 mr-2"></i>Other Enrolled Courses
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                        @foreach (var c in Model.Student.StudentCourses.Where(sc => sc.StudentCourseId != Model.StudentCourseId))
+                        {
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-orange-100 text-orange-800">
+                                <i class="fas fa-book mr-1"></i>@c.Course.CourseName
+                            </span>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="flex gap-3">
+        <a asp-action="Edit" asp-route-id="@Model.StudentCourseId" class="btn btn-primary">
+            <i class="fas fa-edit mr-2" aria-hidden="true"></i>Edit
+        </a>
+        <a asp-action="Delete" asp-route-id="@Model.StudentCourseId" class="btn btn-danger">
+            <i class="fas fa-trash mr-2" aria-hidden="true"></i>Delete
+        </a>
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="fas fa-list mr-2" aria-hidden="true"></i>Back to List
+        </a>
+    </div>
+</div>

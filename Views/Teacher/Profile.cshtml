@@ -1,0 +1,546 @@
+@model AttendanceManagementSystem.Controllers.ProfileViewModel
+
+@{
+    ViewData["Title"] = "My Profile";
+    Layout = "~/Views/Shared/_TeacherLayout.cshtml";
+}
+
+<style>
+    /* Profile Page Container */
+    .profile-container {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    /* Page Header */
+    .page-header-box {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .page-header-box .back-btn {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        background: white;
+        border: 1px solid #e2e8f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #64748b;
+        text-decoration: none;
+        transition: all 0.2s ease;
+    }
+
+    .page-header-box .back-btn:hover {
+        background: #f1f5f9;
+        color: #3b82f6;
+        border-color: #3b82f6;
+    }
+
+    .page-header-box .header-text h1 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #1e293b;
+        margin: 0 0 0.25rem 0;
+    }
+
+    .page-header-box .header-text p {
+        color: #64748b;
+        font-size: 0.9rem;
+        margin: 0;
+    }
+
+    /* Profile Card */
+    .profile-card {
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        border: 1px solid #e2e8f0;
+        overflow: hidden;
+        margin-bottom: 1.5rem;
+    }
+
+    .profile-card-header {
+        background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+        padding: 1.5rem;
+        color: white;
+    }
+
+    .profile-card-header .profile-info {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .profile-card-header .avatar {
+        width: 64px;
+        height: 64px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+    }
+
+    .profile-card-header .user-details h2 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin: 0 0 0.25rem 0;
+    }
+
+    .profile-card-header .user-details p {
+        opacity: 0.9;
+        font-size: 0.9rem;
+        margin: 0;
+    }
+
+    .profile-card-body {
+        padding: 1.5rem;
+    }
+
+    /* Alert Styles */
+    .alert-box {
+        padding: 1rem 1.25rem;
+        border-radius: 10px;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .alert-box.success {
+        background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+        border: 1px solid #10b981;
+        color: #065f46;
+    }
+
+    .alert-box.success i {
+        color: #10b981;
+    }
+
+    /* Section Headers */
+    .section-header {
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #475569;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .section-header i {
+        color: #3b82f6;
+    }
+
+    .section-divider {
+        border-bottom: 1px solid #e2e8f0;
+        padding-bottom: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Form Styles */
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.25rem;
+    }
+
+    @@media (max-width: 640px) {
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .form-group-styled {
+        margin-bottom: 0;
+    }
+
+    .form-group-styled label {
+        display: block;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 0.5rem;
+    }
+
+    .input-wrapper {
+        position: relative;
+    }
+
+    .input-wrapper .input-icon {
+        position: absolute;
+        left: 0.875rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #9ca3af;
+        pointer-events: none;
+    }
+
+    .input-wrapper input {
+        width: 100%;
+        padding: 0.75rem 0.875rem 0.75rem 2.5rem;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        font-size: 0.9rem;
+        color: #1e293b;
+        background: white;
+        transition: all 0.2s ease;
+    }
+
+    .input-wrapper input:focus {
+        outline: none;
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+
+    .input-wrapper input::placeholder {
+        color: #9ca3af;
+    }
+
+    .form-error-text {
+        color: #dc2626;
+        font-size: 0.8rem;
+        margin-top: 0.35rem;
+    }
+
+    /* Form Actions */
+    .form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.75rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid #e2e8f0;
+    }
+
+    .btn-styled {
+        padding: 0.625rem 1.25rem;
+        border-radius: 10px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        border: none;
+    }
+
+    .btn-styled.secondary {
+        background: #f1f5f9;
+        color: #475569;
+        border: 1px solid #e2e8f0;
+    }
+
+    .btn-styled.secondary:hover {
+        background: #e2e8f0;
+        color: #334155;
+    }
+
+    .btn-styled.primary {
+        background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+        color: white;
+        box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+    }
+
+    .btn-styled.primary:hover {
+        background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+    }
+
+    /* Security Card */
+    .security-card {
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        border: 1px solid #e2e8f0;
+        padding: 1.5rem;
+    }
+
+    .security-card-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+
+    @@media (max-width: 640px) {
+        .security-card-content {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+
+    .security-card-info {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .security-icon-box {
+        width: 48px;
+        height: 48px;
+        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .security-icon-box i {
+        color: #d97706;
+        font-size: 1.25rem;
+    }
+
+    .security-text h3 {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #1e293b;
+        margin: 0 0 0.25rem 0;
+    }
+
+    .security-text p {
+        color: #64748b;
+        font-size: 0.85rem;
+        margin: 0;
+    }
+
+    /* Dark Mode Styles */
+    .dark-mode .page-header-box .back-btn {
+        background: #1e293b;
+        border-color: #334155;
+        color: #94a3b8;
+    }
+
+    .dark-mode .page-header-box .back-btn:hover {
+        background: #334155;
+        color: #60a5fa;
+        border-color: #3b82f6;
+    }
+
+    .dark-mode .page-header-box .header-text h1 {
+        color: #f1f5f9;
+    }
+
+    .dark-mode .page-header-box .header-text p {
+        color: #94a3b8;
+    }
+
+    .dark-mode .profile-card {
+        background: linear-gradient(145deg, #1e293b, #1a2435);
+        border-color: #334155;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    .dark-mode .profile-card-header {
+        background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+    }
+
+    .dark-mode .profile-card-body {
+        background: transparent;
+    }
+
+    .dark-mode .alert-box.success {
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(16, 185, 129, 0.1) 100%);
+        border-color: #10b981;
+        color: #6ee7b7;
+    }
+
+    .dark-mode .section-header {
+        color: #94a3b8;
+    }
+
+    .dark-mode .section-header i {
+        color: #60a5fa;
+    }
+
+    .dark-mode .section-divider {
+        border-color: #334155;
+    }
+
+    .dark-mode .form-group-styled label {
+        color: #e2e8f0;
+    }
+
+    .dark-mode .input-wrapper input {
+        background: #1e293b;
+        border-color: #334155;
+        color: #f1f5f9;
+    }
+
+    .dark-mode .input-wrapper input:focus {
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    }
+
+    .dark-mode .input-wrapper input::placeholder {
+        color: #64748b;
+    }
+
+    .dark-mode .input-wrapper .input-icon {
+        color: #64748b;
+    }
+
+    .dark-mode .form-actions {
+        border-color: #334155;
+    }
+
+    .dark-mode .btn-styled.secondary {
+        background: #334155;
+        border-color: #475569;
+        color: #e2e8f0;
+    }
+
+    .dark-mode .btn-styled.secondary:hover {
+        background: #475569;
+        color: #f1f5f9;
+    }
+
+    .dark-mode .security-card {
+        background: linear-gradient(145deg, #1e293b, #1a2435);
+        border-color: #334155;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    .dark-mode .security-icon-box {
+        background: linear-gradient(135deg, rgba(251, 191, 36, 0.2) 0%, rgba(245, 158, 11, 0.15) 100%);
+    }
+
+    .dark-mode .security-icon-box i {
+        color: #fbbf24;
+    }
+
+    .dark-mode .security-text h3 {
+        color: #f1f5f9;
+    }
+
+    .dark-mode .security-text p {
+        color: #94a3b8;
+    }
+</style>
+
+<div class="container-fluid">
+    <div class="profile-container">
+        <!-- Page Header -->
+        <div class="page-header-box">
+            <a asp-action="Index" class="back-btn" aria-label="Back to dashboard">
+                <i class="fas fa-arrow-left" aria-hidden="true"></i>
+            </a>
+            <div class="header-text">
+                <h1><i class="fas fa-user-circle me-2"></i>My Profile</h1>
+                <p>Update your personal information</p>
+            </div>
+        </div>
+
+        <!-- Profile Card -->
+        <div class="profile-card">
+            <div class="profile-card-header">
+                <div class="profile-info">
+                    <div class="avatar">
+                        <i class="fas fa-user" aria-hidden="true"></i>
+                    </div>
+                    <div class="user-details">
+                        <h2>@Model?.FirstName @Model?.LastName</h2>
+                        <p><i class="fas fa-envelope me-1"></i>@Model?.Email</p>
+                    </div>
+                </div>
+            </div>
+            <div class="profile-card-body">
+                @if (TempData["SuccessMessage"] != null)
+                {
+                    <div class="alert-box success">
+                        <i class="fas fa-check-circle" aria-hidden="true"></i>
+                        <span>@TempData["SuccessMessage"]</span>
+                    </div>
+                }
+
+                <form asp-action="Profile" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="UserId" />
+
+                    <!-- Personal Information Section -->
+                    <div class="section-divider">
+                        <div class="section-header">
+                            <i class="fas fa-id-card" aria-hidden="true"></i>
+                            Personal Information
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group-styled">
+                                <label asp-for="FirstName">First Name</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-user input-icon" aria-hidden="true"></i>
+                                    <input asp-for="FirstName" placeholder="Enter first name" />
+                                </div>
+                                <span asp-validation-for="FirstName" class="form-error-text"></span>
+                            </div>
+
+                            <div class="form-group-styled">
+                                <label asp-for="LastName">Last Name</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-user input-icon" aria-hidden="true"></i>
+                                    <input asp-for="LastName" placeholder="Enter last name" />
+                                </div>
+                                <span asp-validation-for="LastName" class="form-error-text"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Information Section -->
+                    <div>
+                        <div class="section-header">
+                            <i class="fas fa-envelope" aria-hidden="true"></i>
+                            Contact Information
+                        </div>
+                        <div class="form-group-styled">
+                            <label asp-for="Email">Email Address</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-envelope input-icon" aria-hidden="true"></i>
+                                <input asp-for="Email" type="email" placeholder="Enter email address" />
+                            </div>
+                            <span asp-validation-for="Email" class="form-error-text"></span>
+                        </div>
+                    </div>
+
+                    <!-- Form Actions -->
+                    <div class="form-actions">
+                        <a asp-action="Index" class="btn-styled secondary">
+                            <i class="fas fa-times" aria-hidden="true"></i>
+                            Cancel
+                        </a>
+                        <button type="submit" class="btn-styled primary">
+                            <i class="fas fa-save" aria-hidden="true"></i>
+                            Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Security Section -->
+        <div class="security-card">
+            <div class="security-card-content">
+                <div class="security-card-info">
+                    <div class="security-icon-box">
+                        <i class="fas fa-shield-halved" aria-hidden="true"></i>
+                    </div>
+                    <div class="security-text">
+                        <h3>Password & Security</h3>
+                        <p>Update your password to keep your account secure</p>
+                    </div>
+                </div>
+                <a asp-controller="Account" asp-action="ChangePassword" class="btn-styled secondary">
+                    <i class="fas fa-key" aria-hidden="true"></i>
+                    Change Password
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

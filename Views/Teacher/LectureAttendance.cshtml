@@ -1,0 +1,278 @@
+@{
+    ViewData["Title"] = "Lecture Attendance";
+    var lecture = ViewBag.Lecture;
+    var isLocked = ViewBag.IsLocked as bool? ?? false;
+    var attendances = ViewBag.Attendances as IEnumerable<dynamic> ?? new List<dynamic>();
+    var courseName = lecture?.Course?.CourseName ?? "Lecture";
+    var sectionName = lecture?.Section?.SectionName ?? "";
+    var scheduledDate = lecture != null ? ((DateTime)lecture.ScheduledStart).ToString("MMMM dd, yyyy") : "";
+    var scheduledTime = lecture != null ? ((DateTime)lecture.ScheduledStart).ToString("hh:mm tt") : "";
+    var totalStudents = attendances.Count();
+    var presentCount = attendances.Count(a => a.Status != "Absent");
+    var absentCount = attendances.Count(a => a.Status == "Absent");
+}
+
+<div class="space-y-6">
+    <!-- Page Header -->
+    <div class="bg-linear-to-r from-indigo-700 to-blue-800 rounded-xl shadow-lg p-6 text-white">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between">
+            <div>
+                <div class="flex items-center mb-2">
+                    <a asp-action="Index" 
+                       class="mr-4 p-2 bg-white/20 rounded-lg hover:bg-white/30 transition-colors"
+                       aria-label="Back to dashboard">
+                        <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                    </a>
+                    <div>
+                        <h1 class="text-2xl md:text-3xl font-bold">@courseName</h1>
+                        <p class="text-indigo-200 text-sm">
+                            <i class="fas fa-layer-group mr-1" aria-hidden="true"></i>
+                            @sectionName
+                            <span class="mx-2">•</span>
+                            <i class="fas fa-calendar mr-1" aria-hidden="true"></i>
+                            @scheduledDate at @scheduledTime
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-4 md:mt-0 flex gap-2">
+                <a asp-action="ExportReport" asp-route-id="@lecture.LectureSessionId" 
+                   class="btn bg-white/20 hover:bg-white/30 text-white border-white/30">
+                    <i class="fas fa-download" aria-hidden="true"></i>
+                    Export CSV
+                </a>
+            </div>
+        </div>
+    </div>
+
+    @if (isLocked)
+    {
+        <div class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 p-4 rounded shadow-sm" role="alert">
+            <div class="flex">
+                <div class="py-1"><i class="fas fa-lock mr-3"></i></div>
+                <div>
+                    <p class="font-bold">Attendance Locked</p>
+                    <p class="text-sm">The 10-minute window for marking attendance has expired. You can only view the attendance records.</p>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Attendance Summary removed -->
+
+    <!-- Attendance Form -->
+    <div class="widget">
+        <div class="widget-header">
+            <h2 class="widget-title">
+                <i class="fas fa-clipboard-list text-indigo-600 mr-2" aria-hidden="true"></i>
+                Mark Attendance
+            </h2>
+            <div class="flex items-center gap-3">
+                <button type="button" onclick="markAllPresent()" class="btn btn-sm bg-green-100 text-green-700 hover:bg-green-200" @(isLocked ? "disabled" : "")>
+                    <i class="fas fa-check-double" aria-hidden="true"></i>
+                    Mark All Present
+                </button>
+                <button type="button" onclick="markAllAbsent()" class="btn btn-sm bg-red-100 text-red-700 hover:bg-red-200" @(isLocked ? "disabled" : "")>
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                    Mark All Absent
+                </button>
+            </div>
+        </div>
+
+        <form asp-action="LectureAttendance" asp-route-id="@lecture.LectureSessionId" method="post" id="attendance-form">
+            @Html.AntiForgeryToken()
+            
+            <div class="widget-body p-0">
+                @if (!attendances.Any())
+                {
+                    <div class="empty-state py-12">
+                        <div class="empty-state-icon" aria-hidden="true">
+                            <i class="fas fa-user-slash"></i>
+                        </div>
+                        <h3 class="empty-state-title">No Students Found</h3>
+                        <p class="empty-state-description">
+                            No students are enrolled in this section. Please contact the administrator.
+                        </p>
+                    </div>
+                }
+                else
+                {
+                    <div class="overflow-x-auto">
+                        <table class="data-table" role="grid" aria-label="Student attendance list">
+                            <thead>
+                                <tr>
+                                    <th scope="col" class="w-12">#</th>
+                                    <th scope="col">Student Name</th>
+                                    <th scope="col" class="text-center w-48">Attendance Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (int i = 0; i < attendances.Count(); i++)
+                                {
+                                    var a = attendances.ElementAt(i);
+                                    var isAbsent = a.Status == "Absent";
+                                    
+                                    <tr class="attendance-row @(isAbsent ? "bg-red-50" : "bg-green-50")" data-row="@i">
+                                        <td class="text-gray-500 font-medium">@(i + 1)</td>
+                                        <td>
+                                            <div class="flex items-center">
+                                                <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center mr-3" aria-hidden="true">
+                                                    <i class="fas fa-user text-gray-500"></i>
+                                                </div>
+                                                <div>
+                                                    <div class="font-medium text-gray-900">@a.StudentName</div>
+                                                    <div class="text-xs text-gray-500">ID: @a.StudentId | @(a.StudentEmail ?? "-")</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="text-center">
+                                            <input type="hidden" name="updates[@i].AttendanceId" value="@a.AttendanceId" />
+                                            
+                                            <label class="inline-flex items-center cursor-pointer select-none">
+                                                <input type="checkbox" 
+                                                       name="updates[@i].IsAbsent" 
+                                                       value="true" 
+                                                       class="form-checkbox h-5 w-5 text-red-600 rounded border-gray-300 focus:ring-red-500 transition duration-150 ease-in-out"
+                                                       @(isAbsent ? "checked" : "")
+                                                       @(isLocked ? "disabled" : "")
+                                                       onchange="updateRowStyle(this, @i)" />
+                                                <span class="ml-2 text-gray-700 font-medium @(isAbsent ? "text-red-700" : "")">Mark Absent</span>
+                                            </label>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+
+            @if (attendances.Any())
+            {
+                <div class="card-footer bg-gray-50 border-t border-gray-200 p-4">
+                    <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+                        <div class="text-sm text-gray-600">
+                            <i class="fas fa-info-circle mr-1" aria-hidden="true"></i>
+                            <span id="summary-text">@presentCount present, @absentCount absent out of @totalStudents students</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <a asp-action="Index" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                                Back
+                            </a>
+                            <button type="submit" class="btn btn-primary" id="save-btn" @(isLocked ? "disabled" : "")>
+                                <i class="fas fa-save" aria-hidden="true"></i>
+                                Save Attendance
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            }
+        </form>
+    </div>
+
+    <!-- Help Card -->
+    <div class="card p-4 bg-blue-50 border-blue-200" role="complementary">
+        <div class="flex items-start">
+            <div class="shrink-0" aria-hidden="true">
+                <i class="fas fa-keyboard text-blue-500 text-xl"></i>
+            </div>
+            <div class="ml-3">
+                <h3 class="text-sm font-medium text-blue-800">Keyboard Shortcuts</h3>
+                <p class="text-sm text-blue-700 mt-1">
+                    Use <kbd class="px-1.5 py-0.5 bg-white border rounded text-xs">Tab</kbd> to navigate between students.
+                    Press <kbd class="px-1.5 py-0.5 bg-white border rounded text-xs">P</kbd> for Present or 
+                    <kbd class="px-1.5 py-0.5 bg-white border rounded text-xs">A</kbd> for Absent when a row is focused.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Attendance toggle functionality
+        function setAttendance(index, isAbsent) {
+            const row = document.querySelector(`[data-row="${index}"]`);
+            const checkbox = row.querySelector('.absent-checkbox');
+            const hiddenInput = row.querySelector('.absent-hidden');
+            const presentBtn = row.querySelector('.present-btn');
+            const absentBtn = row.querySelector('.absent-btn');
+            
+            checkbox.checked = isAbsent;
+            hiddenInput.value = isAbsent ? 'true' : 'false';
+            
+            // Update button states
+            if (isAbsent) {
+                presentBtn.classList.remove('active-present');
+                presentBtn.setAttribute('aria-pressed', 'false');
+                absentBtn.classList.add('active-absent');
+        function updateRowStyle(checkbox, index) {
+            const row = document.querySelector(`tr[data-row="${index}"]`);
+            const labelSpan = checkbox.nextElementSibling;
+            
+            if (checkbox.checked) {
+                row.classList.remove('bg-green-50');
+                row.classList.add('bg-red-50');
+                labelSpan.classList.add('text-red-700');
+            } else {
+                row.classList.remove('bg-red-50');
+                row.classList.add('bg-green-50');
+                labelSpan.classList.remove('text-red-700');
+            }
+            updateCounts();
+        }
+        
+        function markAllPresent() {
+            document.querySelectorAll('input[type="checkbox"][name^="updates"]').forEach(checkbox => {
+                if (checkbox.checked) {
+                    checkbox.checked = false;
+                    // Trigger change event manually to update styles
+                    const index = checkbox.name.match(/\d+/)[0];
+                    updateRowStyle(checkbox, index);
+                }
+            });
+            showToast('All students marked as present', 'success');
+        }
+        
+        function markAllAbsent() {
+            document.querySelectorAll('input[type="checkbox"][name^="updates"]').forEach(checkbox => {
+                if (!checkbox.checked) {
+                    checkbox.checked = true;
+                    // Trigger change event manually to update styles
+                    const index = checkbox.name.match(/\d+/)[0];
+                    updateRowStyle(checkbox, index);
+                }
+            });
+            showToast('All students marked as absent', 'warning');
+        }
+        
+        function updateCounts() {
+            const total = document.querySelectorAll('[data-row]').length;
+            const absent = document.querySelectorAll('input[type="checkbox"][name^="updates"]:checked').length;
+            const present = total - absent;
+            
+            const presentCountEl = document.getElementById('present-count');
+            if (presentCountEl) presentCountEl.textContent = present;
+            
+            const absentCountEl = document.getElementById('absent-count');
+            if (absentCountEl) absentCountEl.textContent = absent;
+            
+            // Update summary text if element exists (it might not be in the DOM snippet I saw)
+            const summaryText = document.getElementById('summary-text');
+            if (summaryText) {
+                summaryText.textContent = `${present} present, ${absent} absent out of ${total} students`;
+            }
+        }
+        
+        // Form submission feedback
+        document.getElementById('attendance-form').addEventListener('submit', function(e) {
+            const btn = document.getElementById('save-btn');
+            if(btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Saving...';
+            }
+        });
+    </script>
+}

@@ -1,0 +1,134 @@
+@model AttendanceManagementSystem.Models.TimeTable
+
+@{
+    ViewData["Title"] = "Delete TimeTable";
+}
+
+<div class="max-w-2xl mx-auto space-y-6">
+    <!-- Page Header -->
+    <div class="flex items-center gap-4">
+        <a asp-action="Index" class="btn btn-secondary" aria-label="Back to timetable">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+        </a>
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">Delete TimeTable</h1>
+            <p class="text-gray-600">Confirm timetable entry deletion</p>
+        </div>
+    </div>
+
+    <!-- Warning Alert -->
+    <div class="bg-red-50 border border-red-200 rounded-xl p-4">
+        <div class="flex items-start gap-3">
+            <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                <i class="fas fa-exclamation-triangle text-red-600"></i>
+            </div>
+            <div>
+                <h3 class="font-semibold text-red-800">Are you sure you want to delete this timetable entry?</h3>
+                <p class="text-sm text-red-700 mt-1">This action cannot be undone. Related lecture sessions may also be affected.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Details Card -->
+    <div class="card border-red-200">
+        <div class="card-header bg-red-50">
+            <h2 class="text-lg font-semibold text-red-800">
+                <i class="fas fa-calendar-alt text-red-600 mr-2" aria-hidden="true"></i>
+                Schedule to Delete
+            </h2>
+        </div>
+        <div class="card-body">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Day of Week -->
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                        <i class="fas fa-calendar-day text-gray-500"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Day of Week</p>
+                        <p class="font-medium text-gray-900">@Model.DayOfWeek</p>
+                    </div>
+                </div>
+
+                <!-- Room -->
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                        <i class="fas fa-door-open text-gray-500"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Room</p>
+                        <p class="font-medium text-gray-900">@Model.Room</p>
+                    </div>
+                </div>
+
+                <!-- Start Time -->
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                        <i class="fas fa-play-circle text-gray-500"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Start Time</p>
+                        <p class="font-medium text-gray-900">@Model.StartTime.ToString(@"hh\:mm")</p>
+                    </div>
+                </div>
+
+                <!-- End Time -->
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                        <i class="fas fa-stop-circle text-gray-500"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">End Time</p>
+                        <p class="font-medium text-gray-900">@Model.EndTime.ToString(@"hh\:mm")</p>
+                    </div>
+                </div>
+
+                <!-- Course -->
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                        <i class="fas fa-book text-gray-500"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Course</p>
+                        <p class="font-medium text-gray-900">@(Model.Course?.CourseName ?? Model.Course?.CourseId.ToString())</p>
+                    </div>
+                </div>
+
+                <!-- Section -->
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                        <i class="fas fa-th-large text-gray-500"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Section</p>
+                        <p class="font-medium text-gray-900">@(Model.Section?.SectionName ?? Model.Section?.SectionId.ToString())</p>
+                    </div>
+                </div>
+
+                <!-- Teacher -->
+                <div class="flex items-start gap-3 md:col-span-2">
+                    <div class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                        <i class="fas fa-user-tie text-gray-500"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Teacher</p>
+                        <p class="font-medium text-gray-900">@(Model.Teacher != null ? $"{Model.Teacher.FirstName} {Model.Teacher.LastName}" : "N/A")</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="TimeTableId" />
+        <div class="flex gap-3">
+            <button type="submit" class="btn btn-danger">
+                <i class="fas fa-trash mr-2" aria-hidden="true"></i>Delete Schedule
+            </button>
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="fas fa-times mr-2" aria-hidden="true"></i>Cancel
+            </a>
+        </div>
+    </form>
+</div>

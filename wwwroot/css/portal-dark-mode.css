@@ -1,0 +1,769 @@
+/* ==========================================================================
+   Portal Dark Mode Theme - For Teacher & Student Dashboards
+   Applied only when .dark-mode class is present on .dashboard-container
+   Light mode remains completely untouched
+   ========================================================================== */
+
+/* ==========================================================================
+   CSS CUSTOM PROPERTIES FOR DARK MODE
+   ========================================================================== */
+.dashboard-container.dark-mode {
+    --dm-bg-primary: #0F172A;
+    --dm-bg-secondary: #111827;
+    --dm-bg-card: #1E293B;
+    --dm-bg-card-hover: #263548;
+    --dm-bg-input: #1E293B;
+    --dm-bg-table-header: #1E293B;
+    --dm-bg-table-hover: rgba(37, 99, 235, 0.15);
+    
+    --dm-border-primary: #334155;
+    --dm-border-secondary: #475569;
+    --dm-border-subtle: rgba(51, 65, 85, 0.5);
+    
+    --dm-text-primary: #FFFFFF;
+    --dm-text-secondary: #F1F5F9;
+    --dm-text-body: #CBD5E1;
+    --dm-text-muted: #94A3B8;
+    --dm-text-subtle: #64748B;
+    
+    --dm-accent-blue: #3B82F6;
+    --dm-accent-blue-hover: #60A5FA;
+    --dm-accent-purple: #8B5CF6;
+    --dm-accent-purple-hover: #A78BFA;
+    --dm-accent-green: #10B981;
+    --dm-accent-cyan: #06B6D4;
+    
+    --dm-gradient-blue: linear-gradient(135deg, #2563EB, #3B82F6);
+    --dm-gradient-purple: linear-gradient(135deg, #667eea, #764ba2);
+    --dm-gradient-card: linear-gradient(145deg, #1E293B, #1a2435);
+    
+    --dm-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --dm-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+    --dm-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -4px rgba(0, 0, 0, 0.4);
+    --dm-shadow-glow: 0 0 20px rgba(139, 92, 246, 0.15);
+}
+
+/* ==========================================================================
+   SIDEBAR - DARK MODE (Purple/Blue theme matching Admin)
+   ========================================================================== */
+.dashboard-container.dark-mode .dashboard-sidebar {
+    background: linear-gradient(180deg, #0d1117 0%, #161b22 100%) !important;
+    border-right: 1px solid rgba(48, 54, 61, 0.8);
+    box-shadow: 2px 0 12px rgba(0, 0, 0, 0.3);
+}
+
+.dashboard-container.dark-mode .sidebar-header {
+    border-bottom: 1px solid rgba(48, 54, 61, 0.8);
+    background: transparent;
+}
+
+.dashboard-container.dark-mode .sidebar-brand h1 {
+    background: linear-gradient(90deg, #fff, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.dashboard-container.dark-mode .sidebar-brand span {
+    color: #6e7681;
+}
+
+.dashboard-container.dark-mode .sidebar-user {
+    background: #161b22;
+    border: 1px solid rgba(48, 54, 61, 0.8);
+}
+
+.dashboard-container.dark-mode .user-info .name {
+    color: #ffffff;
+}
+
+.dashboard-container.dark-mode .user-info .role {
+    color: #6e7681;
+}
+
+.dashboard-container.dark-mode .nav-section-title {
+    color: #6e7681;
+}
+
+.dashboard-container.dark-mode .nav-link {
+    color: #8b949e;
+}
+
+.dashboard-container.dark-mode .nav-link:hover {
+    background: rgba(139, 92, 246, 0.15);
+    color: #c9d1d9;
+}
+
+.dashboard-container.dark-mode .nav-link.active {
+    background: rgba(139, 92, 246, 0.25);
+    color: #a78bfa;
+    border-left-color: #8b5cf6;
+}
+
+.dashboard-container.dark-mode .nav-link.active i,
+.dashboard-container.dark-mode .nav-link.active span {
+    color: #a78bfa;
+}
+
+.dashboard-container.dark-mode .sidebar-footer {
+    color: #6e7681;
+}
+
+/* ==========================================================================
+   MAIN CONTENT AREA
+   ========================================================================== */
+.dashboard-container.dark-mode .dashboard-main {
+    background: linear-gradient(135deg, var(--dm-bg-primary) 0%, var(--dm-bg-secondary) 100%);
+}
+
+.dashboard-container.dark-mode .dashboard-content {
+    background: transparent;
+}
+
+/* ==========================================================================
+   TOP HEADER BAR
+   ========================================================================== */
+.dashboard-container.dark-mode .dashboard-topbar {
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--dm-border-primary);
+    box-shadow: var(--dm-shadow-sm);
+}
+
+.dashboard-container.dark-mode .page-title {
+    color: var(--dm-text-primary) !important;
+    font-weight: 700;
+}
+
+.dashboard-container.dark-mode .topbar-date {
+    color: var(--dm-text-muted);
+}
+
+.dashboard-container.dark-mode .topbar-date i {
+    color: var(--dm-accent-purple);
+}
+
+.dashboard-container.dark-mode .sidebar-toggle {
+    background: var(--dm-bg-card);
+    border: 1px solid var(--dm-border-primary);
+    color: var(--dm-text-body);
+}
+
+.dashboard-container.dark-mode .sidebar-toggle:hover {
+    background: var(--dm-bg-card-hover);
+    color: var(--dm-accent-purple);
+    border-color: var(--dm-accent-purple);
+}
+
+/* ==========================================================================
+   TYPOGRAPHY
+   ========================================================================== */
+.dashboard-container.dark-mode h1,
+.dashboard-container.dark-mode h2,
+.dashboard-container.dark-mode h3,
+.dashboard-container.dark-mode h4,
+.dashboard-container.dark-mode h5,
+.dashboard-container.dark-mode h6 {
+    color: var(--dm-text-primary) !important;
+}
+
+.dashboard-container.dark-mode p {
+    color: var(--dm-text-body);
+}
+
+.dashboard-container.dark-mode .text-gray-900,
+.dashboard-container.dark-mode .text-gray-800 {
+    color: var(--dm-text-primary) !important;
+}
+
+.dashboard-container.dark-mode .text-gray-700,
+.dashboard-container.dark-mode .text-gray-600 {
+    color: var(--dm-text-body) !important;
+}
+
+.dashboard-container.dark-mode .text-gray-500,
+.dashboard-container.dark-mode .text-gray-400 {
+    color: var(--dm-text-muted) !important;
+}
+
+/* ==========================================================================
+   WELCOME CARD / BANNER
+   ========================================================================== */
+.dashboard-container.dark-mode .welcome-card {
+    background: linear-gradient(135deg, #134e4a 0%, #0f766e 50%, #115e59 100%) !important;
+    border: 1px solid rgba(45, 212, 191, 0.2);
+    box-shadow: var(--dm-shadow-lg), 0 0 40px rgba(139, 92, 246, 0.1);
+}
+
+.dashboard-container.dark-mode .welcome-card h2 {
+    color: #FFFFFF !important;
+}
+
+.dashboard-container.dark-mode .welcome-card p {
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.dashboard-container.dark-mode .page-header {
+    background: var(--dm-bg-card) !important;
+    border: 1px solid var(--dm-border-primary);
+    border-left: 4px solid var(--dm-accent-purple);
+}
+
+.dashboard-container.dark-mode .page-header h1 {
+    color: var(--dm-text-primary) !important;
+}
+
+.dashboard-container.dark-mode .page-header .subtitle {
+    color: var(--dm-text-muted) !important;
+}
+
+/* ==========================================================================
+   STAT CARDS
+   ========================================================================== */
+.dashboard-container.dark-mode .stat-card {
+    background: var(--dm-gradient-card) !important;
+    border: 1px solid var(--dm-border-primary) !important;
+    box-shadow: var(--dm-shadow-md);
+}
+
+.dashboard-container.dark-mode .stat-card:hover {
+    background: var(--dm-bg-card-hover) !important;
+    border-color: var(--dm-border-secondary) !important;
+    box-shadow: var(--dm-shadow-lg), var(--dm-shadow-glow);
+    transform: translateY(-2px);
+}
+
+.dashboard-container.dark-mode .stat-card.secondary {
+    border-left: 4px solid var(--dm-accent-purple) !important;
+}
+
+.dashboard-container.dark-mode .stat-card.success {
+    border-left: 4px solid var(--dm-accent-green) !important;
+}
+
+.dashboard-container.dark-mode .stat-card.warning {
+    border-left: 4px solid #F59E0B !important;
+}
+
+.dashboard-container.dark-mode .stat-card.danger {
+    border-left: 4px solid #EF4444 !important;
+}
+
+.dashboard-container.dark-mode .stat-card.info {
+    border-left: 4px solid var(--dm-accent-blue) !important;
+}
+
+.dashboard-container.dark-mode .stat-value {
+    color: var(--dm-text-primary) !important;
+}
+
+.dashboard-container.dark-mode .stat-label {
+    color: var(--dm-text-muted) !important;
+}
+
+/* Stat Icons */
+.dashboard-container.dark-mode .stat-icon {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* ==========================================================================
+   CARDS & WIDGETS
+   ========================================================================== */
+.dashboard-container.dark-mode .card,
+.dashboard-container.dark-mode .widget,
+.dashboard-container.dark-mode .table-card,
+.dashboard-container.dark-mode .form-card {
+    background: var(--dm-gradient-card) !important;
+    border: 1px solid var(--dm-border-primary) !important;
+    box-shadow: var(--dm-shadow-md);
+}
+
+.dashboard-container.dark-mode .card:hover,
+.dashboard-container.dark-mode .widget:hover {
+    box-shadow: var(--dm-shadow-lg), var(--dm-shadow-glow);
+}
+
+.dashboard-container.dark-mode .card-header,
+.dashboard-container.dark-mode .table-card .card-header {
+    background: linear-gradient(135deg, var(--dm-bg-table-header), rgba(30, 41, 59, 0.8)) !important;
+    border-bottom: 1px solid var(--dm-border-primary) !important;
+    color: var(--dm-text-primary);
+}
+
+.dashboard-container.dark-mode .card-header h2,
+.dashboard-container.dark-mode .card-header h3,
+.dashboard-container.dark-mode .card-header h5 {
+    color: var(--dm-text-primary) !important;
+}
+
+.dashboard-container.dark-mode .card-body {
+    background: transparent;
+}
+
+.dashboard-container.dark-mode .card-footer {
+    background: linear-gradient(135deg, var(--dm-bg-table-header), rgba(30, 41, 59, 0.8)) !important;
+    border-top: 1px solid var(--dm-border-primary) !important;
+}
+
+/* ==========================================================================
+   TABLES
+   ========================================================================== */
+.dashboard-container.dark-mode .table,
+.dashboard-container.dark-mode .data-table,
+.dashboard-container.dark-mode .table-card .table {
+    background: transparent;
+}
+
+.dashboard-container.dark-mode .table thead,
+.dashboard-container.dark-mode .data-table thead,
+.dashboard-container.dark-mode .table-card .table thead {
+    background: var(--dm-bg-table-header) !important;
+}
+
+.dashboard-container.dark-mode .table th,
+.dashboard-container.dark-mode .data-table th,
+.dashboard-container.dark-mode .table-card .table th {
+    color: var(--dm-text-secondary) !important;
+    border-bottom: 2px solid var(--dm-border-primary) !important;
+    background: var(--dm-bg-table-header) !important;
+}
+
+.dashboard-container.dark-mode .table td,
+.dashboard-container.dark-mode .data-table td,
+.dashboard-container.dark-mode .table-card .table td {
+    color: var(--dm-text-body) !important;
+    border-bottom: 1px solid var(--dm-border-subtle) !important;
+}
+
+.dashboard-container.dark-mode .table tbody tr,
+.dashboard-container.dark-mode .data-table tbody tr,
+.dashboard-container.dark-mode .table-card .table tbody tr {
+    background: transparent;
+    transition: all 0.2s ease;
+}
+
+.dashboard-container.dark-mode .table tbody tr:hover,
+.dashboard-container.dark-mode .data-table tbody tr:hover,
+.dashboard-container.dark-mode .table-card .table tbody tr:hover {
+    background: var(--dm-bg-table-hover) !important;
+}
+
+/* ==========================================================================
+   BUTTONS
+   ========================================================================== */
+.dashboard-container.dark-mode .btn-primary {
+    background: var(--dm-gradient-blue) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+}
+
+.dashboard-container.dark-mode .btn-primary:hover {
+    background: linear-gradient(135deg, #3B82F6, #60A5FA) !important;
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.45);
+}
+
+.dashboard-container.dark-mode .btn-teal {
+    background: var(--dm-gradient-purple) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    box-shadow: 0 4px 14px rgba(139, 92, 246, 0.35);
+}
+
+.dashboard-container.dark-mode .btn-teal:hover {
+    background: linear-gradient(135deg, #764ba2, #8B5CF6) !important;
+    box-shadow: 0 6px 20px rgba(139, 92, 246, 0.45);
+}
+
+.dashboard-container.dark-mode .btn-secondary {
+    background: var(--dm-bg-card) !important;
+    color: var(--dm-text-body) !important;
+    border: 1px solid var(--dm-border-primary) !important;
+}
+
+.dashboard-container.dark-mode .btn-secondary:hover {
+    background: var(--dm-bg-card-hover) !important;
+    border-color: var(--dm-border-secondary) !important;
+    color: var(--dm-text-primary) !important;
+}
+
+.dashboard-container.dark-mode .btn-success {
+    background: linear-gradient(135deg, #059669, #10B981) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+}
+
+.dashboard-container.dark-mode .btn-danger {
+    background: linear-gradient(135deg, #DC2626, #EF4444) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+}
+
+.dashboard-container.dark-mode .btn-warning {
+    background: linear-gradient(135deg, #D97706, #F59E0B) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+}
+
+.dashboard-container.dark-mode .btn-outline-primary {
+    background: transparent !important;
+    color: var(--dm-accent-blue) !important;
+    border: 1px solid var(--dm-accent-blue) !important;
+}
+
+.dashboard-container.dark-mode .btn-outline-primary:hover {
+    background: rgba(59, 130, 246, 0.15) !important;
+}
+
+/* ==========================================================================
+   FORMS & INPUTS
+   ========================================================================== */
+.dashboard-container.dark-mode .form-control,
+.dashboard-container.dark-mode .form-select,
+.dashboard-container.dark-mode input[type="text"],
+.dashboard-container.dark-mode input[type="email"],
+.dashboard-container.dark-mode input[type="password"],
+.dashboard-container.dark-mode input[type="number"],
+.dashboard-container.dark-mode input[type="date"],
+.dashboard-container.dark-mode input[type="time"],
+.dashboard-container.dark-mode select,
+.dashboard-container.dark-mode textarea {
+    background: var(--dm-bg-input) !important;
+    border: 1px solid var(--dm-border-primary) !important;
+    color: var(--dm-text-primary) !important;
+    border-radius: 0.5rem;
+}
+
+.dashboard-container.dark-mode .form-control::placeholder,
+.dashboard-container.dark-mode input::placeholder,
+.dashboard-container.dark-mode textarea::placeholder {
+    color: var(--dm-text-subtle) !important;
+}
+
+.dashboard-container.dark-mode .form-control:focus,
+.dashboard-container.dark-mode input:focus,
+.dashboard-container.dark-mode select:focus,
+.dashboard-container.dark-mode textarea:focus {
+    border-color: var(--dm-accent-purple) !important;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2) !important;
+    outline: none;
+}
+
+.dashboard-container.dark-mode .form-control:disabled,
+.dashboard-container.dark-mode input:disabled {
+    background: var(--dm-bg-secondary) !important;
+    color: var(--dm-text-subtle) !important;
+}
+
+.dashboard-container.dark-mode .form-label,
+.dashboard-container.dark-mode label {
+    color: var(--dm-text-secondary) !important;
+}
+
+.dashboard-container.dark-mode .form-card .form-label {
+    color: var(--dm-text-secondary) !important;
+}
+
+/* ==========================================================================
+   BADGES
+   ========================================================================== */
+.dashboard-container.dark-mode .badge {
+    font-weight: 600;
+}
+
+.dashboard-container.dark-mode .badge.badge-success,
+.dashboard-container.dark-mode .badge.bg-success {
+    background: rgba(16, 185, 129, 0.2) !important;
+    color: #34D399 !important;
+}
+
+.dashboard-container.dark-mode .badge.badge-danger,
+.dashboard-container.dark-mode .badge.bg-danger {
+    background: rgba(239, 68, 68, 0.2) !important;
+    color: #F87171 !important;
+}
+
+.dashboard-container.dark-mode .badge.badge-warning,
+.dashboard-container.dark-mode .badge.bg-warning {
+    background: rgba(245, 158, 11, 0.2) !important;
+    color: #FBBF24 !important;
+}
+
+.dashboard-container.dark-mode .badge.badge-info,
+.dashboard-container.dark-mode .badge.bg-info {
+    background: rgba(6, 182, 212, 0.2) !important;
+    color: #22D3EE !important;
+}
+
+.dashboard-container.dark-mode .badge.badge-neutral {
+    background: rgba(100, 116, 139, 0.3) !important;
+    color: var(--dm-text-muted) !important;
+}
+
+/* Status badges for attendance */
+.dashboard-container.dark-mode .status-present,
+.dashboard-container.dark-mode .badge-present {
+    background: #10B981 !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 2px 10px rgba(16, 185, 129, 0.4);
+}
+
+.dashboard-container.dark-mode .status-absent,
+.dashboard-container.dark-mode .badge-absent {
+    background: #EF4444 !important;
+    color: #FFFFFF !important;
+}
+
+.dashboard-container.dark-mode .status-leave,
+.dashboard-container.dark-mode .badge-leave {
+    background: #F59E0B !important;
+    color: #FFFFFF !important;
+}
+
+/* ==========================================================================
+   ALERTS
+   ========================================================================== */
+.dashboard-container.dark-mode .alert {
+    border-radius: 0.75rem;
+    border-width: 1px;
+}
+
+.dashboard-container.dark-mode .alert-success {
+    background: rgba(16, 185, 129, 0.15) !important;
+    border-color: rgba(16, 185, 129, 0.3) !important;
+    color: #34D399 !important;
+}
+
+.dashboard-container.dark-mode .alert-danger {
+    background: rgba(239, 68, 68, 0.15) !important;
+    border-color: rgba(239, 68, 68, 0.3) !important;
+    color: #F87171 !important;
+}
+
+.dashboard-container.dark-mode .alert-warning {
+    background: rgba(245, 158, 11, 0.15) !important;
+    border-color: rgba(245, 158, 11, 0.3) !important;
+    color: #FBBF24 !important;
+}
+
+.dashboard-container.dark-mode .alert-info {
+    background: rgba(59, 130, 246, 0.15) !important;
+    border-color: rgba(59, 130, 246, 0.3) !important;
+    color: #60A5FA !important;
+}
+
+.dashboard-container.dark-mode .alert .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* ==========================================================================
+   PROGRESS BARS
+   ========================================================================== */
+.dashboard-container.dark-mode .progress {
+    background: var(--dm-bg-secondary) !important;
+    border-radius: 9999px;
+}
+
+.dashboard-container.dark-mode .progress-bar {
+    background: var(--dm-gradient-purple) !important;
+}
+
+/* ==========================================================================
+   EMPTY STATE
+   ========================================================================== */
+.dashboard-container.dark-mode .empty-state {
+    color: var(--dm-text-muted);
+}
+
+.dashboard-container.dark-mode .empty-state-icon {
+    color: var(--dm-text-subtle) !important;
+}
+
+.dashboard-container.dark-mode .empty-state-title {
+    color: var(--dm-text-primary) !important;
+}
+
+.dashboard-container.dark-mode .empty-state-desc {
+    color: var(--dm-text-muted) !important;
+}
+
+/* ==========================================================================
+   ACTION BUTTONS (View, Edit, Delete)
+   ========================================================================== */
+.dashboard-container.dark-mode .btn-icon-action,
+.dashboard-container.dark-mode .table-actions a,
+.dashboard-container.dark-mode .action-buttons a {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 32px !important;
+    height: 32px !important;
+    padding: 0 !important;
+    border-radius: 8px !important;
+    border: none !important;
+    transition: all 0.2s ease !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3) !important;
+}
+
+.dashboard-container.dark-mode .btn-icon-action.view,
+.dashboard-container.dark-mode .table-actions a[asp-action="Details"] {
+    background: #3B82F6 !important;
+    color: #FFFFFF !important;
+}
+
+.dashboard-container.dark-mode .btn-icon-action.view:hover,
+.dashboard-container.dark-mode .table-actions a[asp-action="Details"]:hover {
+    background: #60A5FA !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.5) !important;
+}
+
+.dashboard-container.dark-mode .btn-icon-action.edit,
+.dashboard-container.dark-mode .table-actions a[asp-action="Edit"] {
+    background: #FBBF24 !important;
+    color: #92400E !important;
+}
+
+.dashboard-container.dark-mode .btn-icon-action.edit:hover,
+.dashboard-container.dark-mode .table-actions a[asp-action="Edit"]:hover {
+    background: #FCD34D !important;
+    transform: translateY(-2px) !important;
+}
+
+.dashboard-container.dark-mode .btn-icon-action.delete,
+.dashboard-container.dark-mode .table-actions a[asp-action="Delete"] {
+    background: #EF4444 !important;
+    color: #FFFFFF !important;
+}
+
+.dashboard-container.dark-mode .btn-icon-action.delete:hover,
+.dashboard-container.dark-mode .table-actions a[asp-action="Delete"]:hover {
+    background: #F87171 !important;
+    transform: translateY(-2px) !important;
+}
+
+/* ==========================================================================
+   BACKGROUNDS
+   ========================================================================== */
+.dashboard-container.dark-mode .bg-white {
+    background: var(--dm-bg-card) !important;
+}
+
+.dashboard-container.dark-mode .bg-gray-50,
+.dashboard-container.dark-mode .bg-gray-100 {
+    background: var(--dm-bg-secondary) !important;
+}
+
+/* ==========================================================================
+   BORDERS
+   ========================================================================== */
+.dashboard-container.dark-mode .border,
+.dashboard-container.dark-mode .border-gray-100,
+.dashboard-container.dark-mode .border-gray-200,
+.dashboard-container.dark-mode .border-gray-300 {
+    border-color: var(--dm-border-primary) !important;
+}
+
+/* ==========================================================================
+   TEXT COLORS
+   ========================================================================== */
+.dashboard-container.dark-mode .text-teal-600,
+.dashboard-container.dark-mode .text-teal-700 {
+    color: var(--dm-accent-purple) !important;
+}
+
+.dashboard-container.dark-mode .text-teal-800 {
+    color: #A78BFA !important;
+}
+
+/* ==========================================================================
+   SCROLLBAR
+   ========================================================================== */
+.dashboard-container.dark-mode ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.dashboard-container.dark-mode ::-webkit-scrollbar-track {
+    background: var(--dm-bg-secondary);
+    border-radius: 4px;
+}
+
+.dashboard-container.dark-mode ::-webkit-scrollbar-thumb {
+    background: var(--dm-border-primary);
+    border-radius: 4px;
+}
+
+.dashboard-container.dark-mode ::-webkit-scrollbar-thumb:hover {
+    background: var(--dm-border-secondary);
+}
+
+/* ==========================================================================
+   LINKS
+   ========================================================================== */
+.dashboard-container.dark-mode a:not(.btn):not(.nav-link) {
+    color: var(--dm-accent-purple);
+}
+
+.dashboard-container.dark-mode a:not(.btn):not(.nav-link):hover {
+    color: var(--dm-accent-purple-hover);
+}
+
+/* ==========================================================================
+   HR / DIVIDERS
+   ========================================================================== */
+.dashboard-container.dark-mode hr {
+    border-color: var(--dm-border-primary);
+    opacity: 0.5;
+}
+
+/* ==========================================================================
+   THEME TOGGLE BUTTON
+   ========================================================================== */
+.theme-toggle-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    background: #f3f4f6;
+    color: #6b7280;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+.theme-toggle-btn:hover {
+    background: #14b8a6;
+    border-color: #14b8a6;
+    color: white;
+    transform: rotate(15deg);
+}
+
+.dashboard-container.dark-mode .theme-toggle-btn {
+    background: #1f2937;
+    border-color: #374151;
+    color: #fbbf24;
+}
+
+.dashboard-container.dark-mode .theme-toggle-btn:hover {
+    background: #fbbf24;
+    border-color: #fbbf24;
+    color: #1f2937;
+}
+
+/* ==========================================================================
+   PRINT STYLES
+   ========================================================================== */
+@media print {
+    .dashboard-container.dark-mode .dashboard-main,
+    .dashboard-container.dark-mode .dashboard-content,
+    .dashboard-container.dark-mode .card,
+    .dashboard-container.dark-mode .widget,
+    .dashboard-container.dark-mode table {
+        background: white !important;
+        color: black !important;
+    }
+}

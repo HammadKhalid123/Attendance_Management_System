@@ -1,0 +1,233 @@
+@model AttendanceManagementSystem.Models.Attendance
+
+@{
+    ViewData["Title"] = "Create Attendance Record";
+}
+
+<div class="max-w-3xl mx-auto space-y-6">
+    <!-- Page Header -->
+    <div class="flex items-center justify-between">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">
+                <i class="fas fa-plus-circle text-indigo-600 mr-2" aria-hidden="true"></i>
+                Create Attendance Record
+            </h1>
+            <p class="text-gray-600 mt-1">Add a new attendance entry to the system</p>
+        </div>
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+            Back to List
+        </a>
+    </div>
+
+    <!-- Form Card -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="text-lg font-medium text-gray-900">
+                <i class="fas fa-clipboard-list text-gray-400 mr-2" aria-hidden="true"></i>
+                Attendance Details
+            </h2>
+        </div>
+
+        <form asp-action="Create" id="attendanceForm" novalidate>
+            <div class="card-body space-y-6">
+                <!-- Validation Summary -->
+                <div asp-validation-summary="ModelOnly" class="p-4 bg-red-50 border-l-4 border-red-500 rounded-r-lg text-red-700 text-sm" role="alert"></div>
+
+                <!-- Student Section -->
+                <div class="form-group">
+                    <label asp-for="StudentSectionId" class="form-label required">
+                        <i class="fas fa-user-graduate text-gray-400 mr-1" aria-hidden="true"></i>
+                        Student Section
+                    </label>
+                    <select asp-for="StudentSectionId" 
+                            class="form-control form-select" 
+                            asp-items="ViewBag.StudentSectionId"
+                            aria-describedby="student-section-hint">
+                        <option value="">-- Select Student Section --</option>
+                    </select>
+                    <span asp-validation-for="StudentSectionId" class="form-error"></span>
+                    <p id="student-section-hint" class="form-hint">Select the student and their section</p>
+                </div>
+
+                <!-- Lecture Session -->
+                <div class="form-group">
+                    <label asp-for="LectureSessionId" class="form-label required">
+                        <i class="fas fa-calendar-alt text-gray-400 mr-1" aria-hidden="true"></i>
+                        Lecture Session
+                    </label>
+                    <select asp-for="LectureSessionId" 
+                            class="form-control form-select" 
+                            asp-items="ViewBag.LectureSessionId"
+                            aria-describedby="lecture-session-hint">
+                        <option value="">-- Select Lecture Session --</option>
+                    </select>
+                    <span asp-validation-for="LectureSessionId" class="form-error"></span>
+                    <p id="lecture-session-hint" class="form-hint">Choose the lecture session for this attendance</p>
+                </div>
+
+                <!-- Marked By Teacher -->
+                <div class="form-group">
+                    <label asp-for="MarkedByTeacherId" class="form-label required">
+                        <i class="fas fa-chalkboard-teacher text-gray-400 mr-1" aria-hidden="true"></i>
+                        Marked By (Teacher)
+                    </label>
+                    <select asp-for="MarkedByTeacherId" 
+                            class="form-control form-select" 
+                            asp-items="ViewBag.MarkedByTeacherId">
+                        <option value="">-- Select Teacher --</option>
+                    </select>
+                    <span asp-validation-for="MarkedByTeacherId" class="form-error"></span>
+                </div>
+
+                <!-- Date/Time Section -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Marked At -->
+                    <div class="form-group">
+                        <label asp-for="MarkedAt" class="form-label">
+                            <i class="fas fa-clock text-gray-400 mr-1" aria-hidden="true"></i>
+                            Marked At
+                        </label>
+                        <input asp-for="MarkedAt" 
+                               type="datetime-local" 
+                               class="form-control" />
+                        <span asp-validation-for="MarkedAt" class="form-error"></span>
+                    </div>
+
+                    <!-- Status -->
+                    <div class="form-group">
+                        <label asp-for="Status" class="form-label required">
+                            <i class="fas fa-check-circle text-gray-400 mr-1" aria-hidden="true"></i>
+                            Status
+                        </label>
+                        <select asp-for="Status" class="form-control form-select">
+                            <option value="Present">Present</option>
+                            <option value="Absent">Absent</option>
+                            <option value="Leave">Leave</option>
+                        </select>
+                        <span asp-validation-for="Status" class="form-error"></span>
+                    </div>
+                </div>
+
+                <!-- Lock Settings -->
+                <div class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                    <h3 class="text-sm font-medium text-gray-700 mb-4">
+                        <i class="fas fa-lock text-gray-400 mr-1" aria-hidden="true"></i>
+                        Lock Settings
+                    </h3>
+                    
+                    <div class="space-y-4">
+                        <!-- Is Locked Checkbox -->
+                        <label class="form-check">
+                            <input asp-for="IsLocked" class="form-check-input" />
+                            <span class="text-sm text-gray-700">
+                                <strong>Lock this record</strong>
+                                <span class="block text-gray-500 text-xs">Locked records cannot be modified without admin approval</span>
+                            </span>
+                        </label>
+
+                        <!-- Unlocked By Admin -->
+                        <div class="form-group mb-0">
+                            <label asp-for="UnlockedByAdminId" class="form-label">
+                                Unlocked By (Admin)
+                            </label>
+                            <select asp-for="UnlockedByAdminId" 
+                                    class="form-control form-select" 
+                                    asp-items="ViewBag.UnlockedByAdminId">
+                                <option value="">-- Not Applicable --</option>
+                            </select>
+                            <span asp-validation-for="UnlockedByAdminId" class="form-error"></span>
+                        </div>
+
+                        <!-- Unlock Reason -->
+                        <div class="form-group mb-0">
+                            <label asp-for="UnlockReason" class="form-label">
+                                Unlock Reason
+                            </label>
+                            <textarea asp-for="UnlockReason" 
+                                      class="form-control" 
+                                      rows="2"
+                                      placeholder="Provide a reason if unlocking a locked record..."></textarea>
+                            <span asp-validation-for="UnlockReason" class="form-error"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="card-footer flex justify-end gap-3">
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                    Cancel
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save" aria-hidden="true"></i>
+                    Create Record
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Help Card -->
+    <div class="card p-4 bg-blue-50 border-blue-200" role="complementary">
+        <div class="flex items-start">
+            <div class="flex-shrink-0" aria-hidden="true">
+                <i class="fas fa-info-circle text-blue-500 text-xl"></i>
+            </div>
+            <div class="ml-3">
+                <h3 class="text-sm font-medium text-blue-800">Need Help?</h3>
+                <p class="text-sm text-blue-700 mt-1">
+                    All required fields are marked with an asterisk (*). 
+                    Make sure to select the correct student section and lecture session before submitting.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Form validation and submission handling
+        document.getElementById('attendanceForm').addEventListener('submit', function(e) {
+            const form = this;
+            if (!form.checkValidity()) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                // Show validation feedback
+                form.querySelectorAll(':invalid').forEach(field => {
+                    field.classList.add('is-invalid');
+                });
+                
+                showToast('Please fill in all required fields', 'error');
+            } else {
+                // Show loading state
+                const submitBtn = form.querySelector('button[type="submit"]');
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Creating...';
+            }
+        });
+
+        // Real-time validation feedback
+        document.querySelectorAll('.form-control').forEach(field => {
+            field.addEventListener('blur', function() {
+                if (this.validity.valid) {
+                    this.classList.remove('is-invalid');
+                    this.classList.add('is-valid');
+                } else if (this.value) {
+                    this.classList.add('is-invalid');
+                    this.classList.remove('is-valid');
+                }
+            });
+        });
+
+        // Toggle unlock fields based on IsLocked
+        document.getElementById('IsLocked')?.addEventListener('change', function() {
+            const unlockFields = document.querySelectorAll('[name="UnlockedByAdminId"], [name="UnlockReason"]');
+            unlockFields.forEach(field => {
+                field.closest('.form-group').style.display = this.checked ? 'block' : 'none';
+            });
+        });
+    </script>
+}

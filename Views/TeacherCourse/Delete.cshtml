@@ -1,0 +1,101 @@
+@model AttendanceManagementSystem.Models.TeacherCourse
+
+@{
+    ViewData["Title"] = "Delete Teacher Course";
+}
+
+<div class="max-w-2xl mx-auto space-y-6">
+    <!-- Page Header -->
+    <div class="flex items-center gap-4">
+        <a asp-action="Index" class="btn btn-secondary" aria-label="Back to teacher courses">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+        </a>
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">Delete Teacher-Course Assignment</h1>
+            <p class="text-gray-600">Confirm course assignment deletion</p>
+        </div>
+    </div>
+
+    <!-- Warning Alert -->
+    <div class="bg-red-50 border border-red-200 rounded-xl p-4">
+        <div class="flex items-start gap-3">
+            <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                <i class="fas fa-exclamation-triangle text-red-600"></i>
+            </div>
+            <div>
+                <h3 class="font-semibold text-red-800">Are you sure you want to delete this assignment?</h3>
+                <p class="text-sm text-red-700 mt-1">This will remove the teacher from this course. Related timetables and sessions may also be affected.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Details Card -->
+    <div class="card border-red-200">
+        <div class="card-header bg-red-50">
+            <h2 class="text-lg font-semibold text-red-800">
+                <i class="fas fa-chalkboard-teacher text-red-600 mr-2" aria-hidden="true"></i>
+                Assignment to Delete
+            </h2>
+        </div>
+        <div class="card-body">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Teacher -->
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                        <i class="fas fa-user-tie text-gray-500"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Teacher</p>
+                        <p class="font-medium text-gray-900">@($"{Model.Teacher.FirstName} {Model.Teacher.LastName}")</p>
+                    </div>
+                </div>
+
+                <!-- Course -->
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                        <i class="fas fa-book text-gray-500"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Course</p>
+                        <p class="font-medium text-gray-900">@Model.Course.CourseName</p>
+                    </div>
+                </div>
+
+                <!-- Section -->
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                        <i class="fas fa-th-large text-gray-500"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Section</p>
+                        <p class="font-medium text-gray-900">@Model.Section.SectionName</p>
+                    </div>
+                </div>
+
+                <!-- Assigned At -->
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                        <i class="fas fa-calendar-alt text-gray-500"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Assigned At</p>
+                        <p class="font-medium text-gray-900">@Model.AssignedAt.ToString("MMM dd, yyyy hh:mm tt")</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="TeacherCourseId" />
+        <div class="flex gap-3">
+            <button type="submit" class="btn btn-danger">
+                <i class="fas fa-trash mr-2" aria-hidden="true"></i>Delete Assignment
+            </button>
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="fas fa-times mr-2" aria-hidden="true"></i>Cancel
+            </a>
+        </div>
+    </form>
+</div>

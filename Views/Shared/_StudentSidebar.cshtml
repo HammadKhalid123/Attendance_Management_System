@@ -1,0 +1,74 @@
+@{
+    var userName = Context.Session.GetString("UserName") ?? User.Identity?.Name ?? "Student";
+    var userInitials = !string.IsNullOrEmpty(userName) ? string.Concat(userName.Split(' ').Take(2).Select(x => x[0])).ToUpper() : "ST";
+    var currentDate = DateTime.Now.ToString("dddd, MMM dd, yyyy");
+}
+
+<!-- Student Sidebar Partial -->
+<aside class="dashboard-sidebar" role="navigation" aria-label="Student navigation">
+    <div class="sidebar-header">
+        <div class="sidebar-logo">
+            <i class="fas fa-user-graduate"></i>
+        </div>
+        <div class="sidebar-brand">
+            <h1>Attendance</h1>
+            <span>Student Portal</span>
+        </div>
+    </div>
+
+    <div class="sidebar-user">
+        <div class="user-avatar student">@userInitials</div>
+        <div class="user-info">
+            <div class="name">@userName</div>
+            <div class="role"><span class="role-badge student">Student</span></div>
+        </div>
+    </div>
+
+    <nav class="sidebar-nav">
+        <div class="nav-section">
+            <div class="nav-section-title">Main</div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a class="nav-link" href="/Student/Index">
+                        <i class="fas fa-gauge-high"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Student/MyCourses">
+                        <i class="fas fa-book-open"></i>
+                        <span>My Courses</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Student/AttendanceHistory">
+                        <i class="fas fa-calendar-check"></i>
+                        <span>Attendance History</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-section-title">Account</div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a class="nav-link" href="/Account/ChangePassword">
+                        <i class="fas fa-key"></i>
+                        <span>Change Password</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Account/Logout" data-no-spa="true">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="sidebar-footer">
+        <div class="footer-note">Today <strong>@currentDate</strong></div>
+    </div>
+</aside>

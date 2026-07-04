@@ -1,0 +1,440 @@
+/* ==========================================================================
+   Admin Sidebar - Professional Theme with Light/Dark Mode Toggle
+   Inspired by FashionHub reference design
+   Applied to existing dashboard structure
+   ========================================================================== */
+
+/* ==========================================================================
+   THEME TOGGLE BUTTON
+   ========================================================================== */
+.theme-toggle-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    background: #f3f4f6;
+    color: #6b7280;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+.theme-toggle-btn:hover {
+    background: #8b5cf6;
+    border-color: #8b5cf6;
+    color: white;
+    transform: rotate(15deg);
+}
+
+/* ==========================================================================
+   LIGHT MODE (Default)
+   ========================================================================== */
+
+/* Light sidebar theme */
+.dark-sidebar-theme .dashboard-sidebar {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border-right: 1px solid #e5e7eb;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.04);
+}
+
+/* Brand Header */
+.dark-sidebar-theme .sidebar-header {
+    border-bottom: 1px solid #e5e7eb;
+    padding: 20px 16px;
+    background: #ffffff;
+}
+
+.dark-sidebar-theme .sidebar-logo {
+    background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+    border-radius: 10px;
+}
+
+.dark-sidebar-theme .sidebar-logo i {
+    color: white;
+}
+
+.dark-sidebar-theme .sidebar-brand h1 {
+    background: linear-gradient(90deg, #7c3aed, #8b5cf6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 1.1rem;
+}
+
+.dark-sidebar-theme .sidebar-brand span {
+    color: #9ca3af;
+    font-size: 0.7rem;
+}
+
+/* User Profile Section */
+.dark-sidebar-theme .sidebar-user {
+    background: #f3f4f6;
+    border-bottom: none;
+    border-radius: 12px;
+    margin: 12px;
+    padding: 14px;
+    position: relative;
+    border: 1px solid #e5e7eb;
+}
+
+.dark-sidebar-theme .user-avatar {
+    display: none;
+}
+
+.dark-sidebar-theme .user-avatar-img {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.dark-sidebar-theme .user-avatar-img img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #8b5cf6;
+}
+
+.dark-sidebar-theme .user-status-dot {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 10px;
+    height: 10px;
+    background: #22c55e;
+    border: 2px solid #f3f4f6;
+    border-radius: 50%;
+}
+
+.dark-sidebar-theme .user-info .name {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.dark-sidebar-theme .user-info .role {
+    color: #9ca3af;
+}
+
+.dark-sidebar-theme .role-badge.admin {
+    background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+    color: white;
+    font-size: 0.625rem;
+    padding: 3px 8px;
+}
+
+.dark-sidebar-theme .role-badge.teacher {
+    background: linear-gradient(135deg, #0ea5e9, #0284c7);
+    color: white;
+    font-size: 0.625rem;
+    padding: 3px 8px;
+}
+
+.dark-sidebar-theme .role-badge.student {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    font-size: 0.625rem;
+    padding: 3px 8px;
+}
+
+/* Navigation Sections */
+.dark-sidebar-theme .nav-section {
+    margin-bottom: 4px;
+}
+
+.dark-sidebar-theme .nav-section-title {
+    color: #9ca3af;
+    font-size: 0.625rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 12px 20px 8px;
+}
+
+.dark-sidebar-theme .nav-menu {
+    padding: 0;
+    margin: 0;
+}
+
+.dark-sidebar-theme .nav-item {
+    margin: 2px 8px;
+}
+
+.dark-sidebar-theme .nav-link {
+    color: #6b7280;
+    border-radius: 8px;
+    padding: 10px 12px;
+    border-left: none;
+    transition: all 0.2s ease;
+}
+
+.dark-sidebar-theme .nav-link:hover {
+    background: rgba(139, 92, 246, 0.08);
+    color: #7c3aed;
+}
+
+.dark-sidebar-theme .nav-link.active {
+    background: rgba(139, 92, 246, 0.12);
+    color: #7c3aed;
+    border-left: none;
+}
+
+.dark-sidebar-theme .nav-link i {
+    color: inherit;
+    width: 20px;
+    text-align: center;
+    font-size: 0.95rem;
+}
+
+.dark-sidebar-theme .nav-link span {
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+/* Logout Link Special Styling */
+.dark-sidebar-theme .nav-link.logout-link {
+    color: #ef4444;
+}
+
+.dark-sidebar-theme .nav-link.logout-link:hover {
+    background: rgba(239, 68, 68, 0.1);
+    color: #dc2626;
+}
+
+/* Scrollbar Styling */
+.dark-sidebar-theme .sidebar-nav::-webkit-scrollbar {
+    width: 4px;
+}
+
+.dark-sidebar-theme .sidebar-nav::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.dark-sidebar-theme .sidebar-nav::-webkit-scrollbar-thumb {
+    background: #d1d5db;
+    border-radius: 4px;
+}
+
+.dark-sidebar-theme .sidebar-nav::-webkit-scrollbar-thumb:hover {
+    background: #9ca3af;
+}
+
+/* Badge for notifications/counts */
+.dark-sidebar-theme .nav-badge {
+    background: #8b5cf6;
+    color: white;
+    font-size: 0.625rem;
+    padding: 2px 6px;
+    border-radius: 9px;
+    margin-left: auto;
+}
+
+/* Topbar styling enhancement */
+.dark-sidebar-theme .dashboard-topbar {
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.dark-sidebar-theme .page-title {
+    color: #1f2937;
+    font-weight: 700;
+}
+
+.dark-sidebar-theme .topbar-date {
+    color: #6b7280;
+}
+
+.dark-sidebar-theme .topbar-date i {
+    color: #8b5cf6;
+}
+
+/* Sidebar Toggle */
+.dark-sidebar-theme .sidebar-toggle {
+    background: #f3f4f6;
+    border: none;
+    color: #4b5563;
+}
+
+.dark-sidebar-theme .sidebar-toggle:hover {
+    background: #e5e7eb;
+    color: #8b5cf6;
+}
+
+/* Main Content Background */
+.dark-sidebar-theme .dashboard-main {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+}
+
+/* ==========================================================================
+   DARK MODE
+   ========================================================================== */
+
+/* Dark sidebar */
+.dark-sidebar-theme.dark-mode .dashboard-sidebar {
+    background: linear-gradient(180deg, #0d1117 0%, #161b22 100%);
+    border-right: 1px solid rgba(48, 54, 61, 0.8);
+    box-shadow: 2px 0 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Brand Header - Dark */
+.dark-sidebar-theme.dark-mode .sidebar-header {
+    border-bottom: 1px solid rgba(48, 54, 61, 0.8);
+    background: transparent;
+}
+
+.dark-sidebar-theme.dark-mode .sidebar-brand h1 {
+    background: linear-gradient(90deg, #fff, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.dark-sidebar-theme.dark-mode .sidebar-brand span {
+    color: #6e7681;
+}
+
+/* User Profile Section - Dark */
+.dark-sidebar-theme.dark-mode .sidebar-user {
+    background: #161b22;
+    border: 1px solid rgba(48, 54, 61, 0.8);
+}
+
+.dark-sidebar-theme.dark-mode .user-status-dot {
+    border-color: #161b22;
+}
+
+.dark-sidebar-theme.dark-mode .user-info .name {
+    color: #ffffff;
+}
+
+.dark-sidebar-theme.dark-mode .user-info .role {
+    color: #6e7681;
+}
+
+/* Navigation - Dark */
+.dark-sidebar-theme.dark-mode .nav-section-title {
+    color: #6e7681;
+}
+
+.dark-sidebar-theme.dark-mode .nav-link {
+    color: #8b949e;
+}
+
+.dark-sidebar-theme.dark-mode .nav-link:hover {
+    background: rgba(139, 92, 246, 0.15);
+    color: #c9d1d9;
+}
+
+.dark-sidebar-theme.dark-mode .nav-link.active {
+    background: rgba(139, 92, 246, 0.25);
+    color: #a78bfa;
+}
+
+/* Logout Link - Dark */
+.dark-sidebar-theme.dark-mode .nav-link.logout-link {
+    color: #f87171;
+}
+
+.dark-sidebar-theme.dark-mode .nav-link.logout-link:hover {
+    background: rgba(248, 113, 113, 0.15);
+    color: #fca5a5;
+}
+
+/* Scrollbar - Dark */
+.dark-sidebar-theme.dark-mode .sidebar-nav::-webkit-scrollbar-thumb {
+    background: rgba(48, 54, 61, 0.8);
+}
+
+.dark-sidebar-theme.dark-mode .sidebar-nav::-webkit-scrollbar-thumb:hover {
+    background: #6e7681;
+}
+
+/* Theme toggle button in dark mode */
+.dark-sidebar-theme.dark-mode .theme-toggle-btn {
+    background: #1f2937;
+    border-color: #374151;
+    color: #fbbf24;
+}
+
+.dark-sidebar-theme.dark-mode .theme-toggle-btn:hover {
+    background: #fbbf24;
+    border-color: #fbbf24;
+    color: #1f2937;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 1024px) {
+    .dark-sidebar-theme .sidebar-toggle {
+        display: flex;
+    }
+    
+    /* Sidebar mobile overlay */
+    .dark-sidebar-theme .dashboard-sidebar {
+        position: fixed;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+        z-index: 1000;
+    }
+    
+    .dark-sidebar-theme .dashboard-sidebar.open,
+    .dark-sidebar-theme .dashboard-sidebar.show {
+        transform: translateX(0);
+    }
+    
+    .dark-sidebar-theme .dashboard-main {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 767px) {
+    .dark-sidebar-theme .dashboard-sidebar {
+        width: 280px;
+    }
+    
+    .dark-sidebar-theme .sidebar-header {
+        padding: 1rem;
+    }
+    
+    .dark-sidebar-theme .sidebar-brand h1 {
+        font-size: 1rem;
+    }
+    
+    .dark-sidebar-theme .sidebar-user {
+        margin: 0.75rem;
+        padding: 0.75rem;
+    }
+    
+    .dark-sidebar-theme .user-avatar-img img {
+        width: 36px;
+        height: 36px;
+    }
+    
+    .dark-sidebar-theme .user-info .name {
+        font-size: 0.8125rem;
+    }
+    
+    .dark-sidebar-theme .nav-section-title {
+        padding: 0.75rem 1rem 0.5rem;
+        font-size: 0.5625rem;
+    }
+    
+    .dark-sidebar-theme .nav-link {
+        padding: 0.625rem 1rem;
+        font-size: 0.8125rem;
+    }
+    
+    .dark-sidebar-theme .nav-link i {
+        font-size: 0.875rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .dark-sidebar-theme .dashboard-sidebar {
+        width: 100%;
+    }
+}
+
